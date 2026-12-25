@@ -1,0 +1,106 @@
+// SPDX-License-Identifier: CC-BY-NC-SA-4.0
+import {block, palette, stamp} from './pixels.mjs'
+import {crater, ore, panel, ramp, stone} from './stone.mjs'
+import {bark, foliage, rings} from './trees.mjs'
+
+const put=block('stellaris_far_orbits'), core=block('gtoceum_core')
+const limestone=palette('855433 b77633 d99739 efb54c ffd775 ffe69c')
+const cheese=palette('ae7232 d48f39 e8a847 f0b44e ffc867 ffd978')
+
+export function coreStones() {
+  core('polished_andesite',panel(stone(ramp('706d6b 92908b a9a69e'),'ash',3)))
+  const obsidian=stone(ramp('151426 292037 48365b'),'rift')
+  const ender=obsidian.slice()
+  const pearl=palette('204042 2e6665 3d9683 77ccb4')
+  stamp(ender,pearl,3,2,'..2/.31/10')
+  stamp(ender,pearl,11,9,'...1/..32/.10/1')
+  core('ender_obsidian',ender)
+  const infused=obsidian.slice()
+  const amethyst=palette('4e386e 825697 b77ace e5b4f2')
+  for (const [x,y] of [[0,3],[6,5],[11,10],[3,12]]) stamp(infused,amethyst,x,y,'..1/.32/10')
+  core('infused_obsidian',infused)
+  const metal=palette('34313b 605d67 85808b bbb5b8')
+  const plate=panel(obsidian)
+  for (const [x,y] of [[1,1],[13,1],[1,13],[13,13]]) stamp(plate,metal,x,y,'32/10')
+  core('reinforced_obsidian',plate)
+  const stars=palette('835891 db8aab ffc598 fff4c3')
+  const shine=obsidian.slice()
+  for (const [x,y] of [[2,11],[7,4],[12,1],[10,9]]) stamp(shine,stars,x,y,'.1/232/.1')
+  core('shining_obsidian',shine)
+  const sun=stone(ramp('aa7456 e3be86 f8dcab'),'tuff',1)
+  stamp(sun,palette('efa75a ffd57a ffe6a0 fff7d7'),3,3,
+    '....2/....31/...132/...2321/233333332/.122321/...132/....31/....1')
+  core('star_stone',sun)
+}
+
+export function orbits(moon) {
+  // Seven rock and five soil aliases are also used by the Core block models.
+  const base=(id,data)=>{
+    core((id.endsWith('_stone')?'stone/':'sand/')+id,data)
+    return put(id,data)
+  }
+  const ceres=ramp('4d4748 756f6b 968c81')
+  const cratered=stone(ceres,'ledge',2)
+  crater(cratered,ceres,3,3)
+  crater(cratered,ceres,12,10,0)
+  base('ceres_stone',cratered)
+  base('ceres_grunt',stone(ramp('645e5d 90867d b3a394'),'ash'))
+
+  const ganymede=stone(ramp('564d4b 84746a b59e85'),'rift',3)
+  const salt=palette('75675b 958674 bbad93 ccc1ab')
+  stamp(ganymede,salt,5,3,'...2/..31/.21/3')
+  stamp(ganymede,salt,12,11,'..2/.3/30')
+  base('ganymede_stone',ganymede)
+  put('ganymede_grunt',stone(ramp('766963 a39380 bfae95'),'dune',3))
+
+  const sulfur=stone(ramp('705031 b19a4b dac261'),'tuff',2)
+  const oxide=palette('6b402e 9f5c32 be8139 e4b854')
+  stamp(sulfur,oxide,3,2,'..32/231/10')
+  stamp(sulfur,oxide,12,9,'12/21/.3')
+  base('io_stone',sulfur)
+  base('io_ash',stone(ramp('3a3435 5e524b 817262'),'ash',5))
+  const ice=ramp('8daaba d1dcdb eff5ef')
+  const enceladus=stone(ice,'frost',5)
+  stamp(enceladus,ice,8,1,'....5/...05/..01/.015/105')
+  base('enceladus_stone',enceladus)
+
+  const titan=ramp('604130 916e42 c59750')
+  const dunite=stone(titan,'shale',2)
+  stamp(dunite,titan,0,10,'..21/11022/..3345')
+  base('titan_stone',dunite)
+  base('titan_grunt',stone(ramp('885235 bc8246 dca765'),'dune',1))
+  const pluto=stone(ramp('755c5c af9386 d5bcab'),'clast',4)
+  const vein=palette('8c5649 ac705b c98973 e9b898')
+  stamp(pluto,vein,6,8,'....23/..321/21')
+  base('pluto_stone',pluto)
+  base('pluto_grunt',stone(ramp('956e61 c79e8b e6c5ae'),'earth',2))
+  const ring=stone(ramp('80776f b5aa94 dccfb2'),'rift',4)
+  const mica=palette('a29987 e4d7b8 f9f1cf')
+  stamp(ring,mica,1,10,'..1/.20/1')
+  stamp(ring,mica,10,4,'12/0')
+  base('saturn_ring_stone',ring)
+  base('saturn_ring_grunt',stone(ramp('aca08e d6c7a6 e9debe'),'ash',7))
+  put('sky_stone',stone(ramp('696d88 9ba4b7 c0ccdc'),'shale',1))
+
+  const glacio=put('glacio_stone',stone(ramp('61738a 94a9be c1ced7'),'clast',3))
+  put('permafrost',stone(ramp('567193 80a4c6 b4ceda'),'frost',6))
+  for (const m of ['coal','copper','iron','lapis']) put('glacio_'+m+'_ore',ore(glacio,m))
+  const venus=put('venus_stone',stone(ramp('75503f b8804d dca468'),'ledge',1))
+  put('venus_sand',stone(ramp('a56d44 d89d65 f4be81'),'dune',2))
+  put('venus_sandstone',stone(ramp('935938 cb8d5b e8b579'),'shale',6))
+  for (const m of ['coal','gold','diamond']) put('venus_'+m+'_ore',ore(venus,m))
+  const mercury=ramp('534358 856b7b ad8b90')
+  const purple=stone(mercury,'tuff',5)
+  crater(purple,mercury,4,6)
+  put('mercury_stone',purple)
+  put('mercury_iron_ore',ore(purple,'iron'))
+
+  put('moon_cheese_ore',ore(moon,limestone,'lapis'))
+  const wheel=stone(cheese,'dune',4)
+  for (const [x,y,s] of [[1,3,1],[10,1,0],[7,9,2],[2,12,0],[13,6,0],[6,6,0]]) crater(wheel,cheese,x,y,s)
+  put('cheese_block',wheel)
+  const outer=ramp('36233f 5c376f 916298'), inner=ramp('532e61 83518d b579ae')
+  put('barnarda_c_log',bark(outer,3))
+  put('barnarda_c_log_top',rings(inner,outer))
+  put('barnarda_c_leaves',foliage(ramp('552c75 9547af d387dd'),3,true))
+}

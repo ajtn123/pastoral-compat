@@ -1,0 +1,108 @@
+// SPDX-License-Identifier: CC-BY-NC-SA-4.0
+import {block, clear, grid, mix, rgb, shade, tile} from './pixels.mjs'
+import {granite, marble, rock, stone as host, vein, inset} from './minerals.mjs'
+import {bricks, chisel, cobble, cracks, grain, moss, panel, ramp, smooth, stone} from './stone.mjs'
+
+const put = block('gtceu')
+const bloom = {ctm:{ctm_version:1, layer:'BLOOM', gtceu:true, extra:{light:15}}}
+const samples = {dull:'dba374',rough:'b9c592',fine:'cf945e',powder:'d9c179',diamond:'69e0d0',
+  quartz:'f5e8cf',lapis:'638adf',flint:'8897ac',lignite:'84685e',paper:'c0bcce'}
+
+// Two tint masks per mineral, including the dormant small-deposit variants.
+function overlay(name, small, glow) {
+  const dots = vein(name)
+  if (small) {
+    // Keep the upper glints but thin out the deposit.
+    for (let i=0;i<256;i++) {
+      if (dots[i]===1 || (dots[i]===2 && i%3!==0) || (dots[i]===3 && i%4===1)) dots[i]=0
+    }
+  }
+  const path = 'material_sets/'+name+'/ore'+(small?'_small':'')+(glow?'_emissive':'')
+  const levels = glow ? [0,83,123,163,193,216,247] : [0,110,158,203,241,225,255]
+  const useBloom = glow && (small ? name==='dull' : ['dull','fine','paper','powder'].includes(name))
+  for (const secondary of [false,true]) {
+    const pixels = dots.map((v,i) => {
+      if (v && (v >= 5) === secondary) return [levels[v],levels[v],levels[v],255]
+      if (!v && !secondary && (dots[i+16] || (i%16 !== 15 && dots[i+1]))) return [30,30,30,65]
+      return clear
+    })
+    put(path+(secondary?'_layer2':''),pixels,useBloom && !secondary ? bloom : undefined)
+  }
+}
+
+function windmill(base, mirrored) {
+  // Four L-shaped stones rotate around the middle of each tile.
+  return grid((x,y,i)=>{
+    let a=mirrored?15-x:x, b=y
+    for (let k=0;k<4 && !(a<8 && b<8);k++) [a,b]=[15-b,a]
+    const joint=(a===0 || (b===4 && a>=4) || (b<4 && a===7) || (a===4 && b>=4))
+    const edge=(a===1 || (b===5 && a>=5) || (a===5 && b>4))
+    return shade(base[i],joint?-25:edge?11:0)
+  })
+}
+
+function masonry(material, colors, base, emblem) {
+  const save = (name,data) => put('stones/'+material+'/'+name,data)
+  const cut = smooth(base,colors)
+  const broken = cobble(colors)
+  const laid = bricks(cut)
+  save('stone',base)
+  save('smooth',cut)
+  save('polished',panel(cut,'trbl',2))
+  save('cobble',broken)
+  save('cobble_mossy',moss(broken))
+  save('bricks',laid)
+  save('bricks_cracked',cracks(laid))
+  save('bricks_mossy',moss(laid))
+  save('bricks_small',bricks(cut,4,4))
+  save('bricks_square',bricks(cut,8,8))
+  save('chiseled',chisel(cut,emblem))
+  save('tiled',bricks(cut,8,8,0))
+  save('tiled_small',bricks(cut,4,4,0))
+  save('windmill_a',windmill(cut,false))
+  save('windmill_b',windmill(cut,true))
+}
+
+export function gregtech() {
+  const preview = []
+  for (const [name,color] of Object.entries(samples)) {
+    for (const small of [false,true]) {
+      overlay(name,small,false)
+      if (!small || !['paper','powder'].includes(name)) overlay(name,small,true)
+    }
+    const tint = rgb(color)
+    preview.push(inset(host,vein(name),v=>tint.map((c,i)=>i===3?255:Math.min(255,Math.round(c*[0,.43,.62,.80,.95,1.04,1.17][v])))))
+  }
+  // The gravel lies flat under a handful of tinted 3D pebbles.
+  put('stones/gravel',tile('554d4c 6b6261 79706b 89817b 99918b afa59a',`
+................
+................
+.....43...3.....
+....321..43.....
+......2..21.54..
+..54..43....32..
+..32.321..2.....
+...1....43..3...
+.....2.321......
+....43....53....
+..2.21...321.2..
+.......3..1.....
+.....43.....43..
+.....21..2......
+................
+................`))
+  put('stones/surface_rock_stone',rock.map(p=>mix(p,rgb('ffffff'),.70)))
+  put('stones/asphalt/asphalt',stone(ramp('18181b 28272b 454145'),'ash',4))
+  masonry('marble',ramp('a59e92 ddd6c9 fbf7ef'),grain(marble,28,.44),0)
+  masonry('red_granite',ramp('673e3b a46052 d48a70'),grain(granite,39,.63),2)
+  for (const [name,s,pattern,i] of [
+    ['basalt','292731 47454b 605f65','shale',1],
+    ['black_granite','242129 423d45 685f62','tuff',2],
+    ['light_concrete','897f72 ada596 c5bfb3','dune',3],
+    ['dark_concrete','423b36 645743 7a6e5b','dune',4]
+  ]) {
+    const colors=ramp(s)
+    masonry(name,colors,stone(colors,pattern,i),i%3)
+  }
+  return preview
+}
