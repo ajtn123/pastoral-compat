@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: CC-BY-NC-SA-4.0
+import assert from 'node:assert/strict'
 import {block, clear, grid, mix, rgb, shade, sprites, tile} from './pixels.mjs'
 import {granite, marble, rock, stone as host, vein} from './minerals.mjs'
 import {bricks, chisel, cobble, cracks, grain, moss, panel, ramp, smooth, stone} from './stone.mjs'
@@ -18,16 +19,28 @@ function overlay(name, small, glow) {
     }
   }
   const path = 'material_sets/'+name+'/ore'+(small?'_small':'')+(glow?'_emissive':'')
-  const levels = glow ? [0,83,123,163,193,216,247] : [0,110,158,203,241,225,255]
+  const levels = glow ? [0,83,123,163,193,216,247] : [0,110,151,190,221,244,255]
+  // A missing second material color can resolve to white. Keep every facet
+  // in the cutout base, and use the translucent pass for glints and shade.
+  const opacity = ['paper','rough'].includes(name) ? [83,150,239] :
+    ['flint','powder'].includes(name) ? [52,130,159] : [42,85,128]
   const useBloom = glow && (small ? name==='dull' : ['dull','fine','paper','powder'].includes(name))
   for (const secondary of [false,true]) {
     const pixels = dots.map((v,i) => {
-      if (v && (v >= 5) === secondary) return [levels[v],levels[v],levels[v],255]
-      if (!v && !secondary && (dots[i+16] || (i%16 !== 15 && dots[i+1]))) return [30,30,30,65]
+      if (v && !secondary) return [levels[v],levels[v],levels[v],255]
+      if (secondary && v>=4) {
+        const light=[214,241,255][v-4]
+        return [light,light,light,opacity[v-4]]
+      }
+      if (!v && secondary && (dots[i+16] || (i%16 !== 15 && dots[i+1]))) return [30,30,30,64]
       return clear
     })
     put(path+(secondary?'_layer2':''),pixels,useBloom && !secondary ? bloom : undefined)
   }
+  const base=sprites.get('gtceu/'+path)
+  const accent=sprites.get('gtceu/'+path+'_layer2')
+  assert(base.every((p,i)=>p[3]===(dots[i]?255:0)),path+' incomplete first tint')
+  assert(accent.every((p,i)=>p[3]<255 && (!p[3] || p[0]<=30 || dots[i])),path+' detached highlight')
 }
 
 function windmill(base, mirrored) {

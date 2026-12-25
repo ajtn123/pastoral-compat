@@ -89,8 +89,8 @@ export const slate = tile('303035 3a393f 434348 4c4c51 56555a 616065', `
 3322101233333222
 1123344322110121`)
 
-// Stamps are miniature hand-drawn facets. The first four shades belong
-// to the primary tint. The fifth and sixth supply the second mineral tint.
+// Stamps are miniature hand-drawn facets. All six shades form the primary
+// silhouette. The three brightest also catch the secondary tint.
 const veins = {
   dull: [[1,2,'453/321'],[10,1,'34/521'],[6,6,'45/332/11'],[12,9,'432/21'],[2,12,'54/32'],[9,13,'32']],
   rough: [[2,1,'.54/4332/231/.1'],[11,3,'4./532/21'],[6,7,'.4/542/332/11'],[1,10,'53/21'],[10,12,'453/.321']],
