@@ -1,8 +1,10 @@
 // SPDX-License-Identifier: CC-BY-NC-SA-4.0
 // Run with Node 22.2+ from the pack root. No dependencies or source images.
-import { readdirSync } from 'node:fs'
-import { deepStrictEqual } from 'node:assert'
-import { checking, files, png, sprites, block } from './src/pixels.mjs'
+import { readFileSync, readdirSync } from 'node:fs'
+import assert from 'node:assert/strict'
+import { checking, files, sprites, block, write } from './src/pixels.mjs'
+import { icon } from './src/icon.mjs'
+import { preview } from './src/preview.mjs'
 import { gregtech } from './src/gregtech.mjs'
 import { quartz } from './src/quartz.mjs'
 import { space } from './src/stellaris.mjs'
@@ -24,11 +26,31 @@ botany()
 silence()
 garden()
 wildflowers()
+const logo=icon()
+preview('preview.png',logo,minerals)
 
 if (checking) {
   const disk = readdirSync('assets',{recursive:true,withFileTypes:true})
     .filter(f=>f.isFile()).map(f=>(f.parentPath+'/'+f.name).replaceAll('\\','/'))
-  deepStrictEqual(disk.sort(),[...files].sort())
+  assert.deepEqual([...disk,'pack.png','preview.png'].sort(),[...files].sort())
+  const {pack}=JSON.parse(readFileSync('pack.mcmeta','utf8'))
+  for (const key of ['min_format','max_format']) assert.deepEqual(pack[key],[84,0])
+  assert.match(readFileSync('NOTICE.md','utf8'),/CC-BY-NC-SA-4\.0/)
+  assert.match(readFileSync('LICENSE','utf8'),/^Attribution-NonCommercial-ShareAlike 4\.0 International/)
 }
-console.log(checking ? 'Verified' : 'Drew',sprites.size,'block sprites and',files.size-sprites.size,'supporting files')
-export { sprites, minerals }
+console.log(checking ? 'Verified' : 'Drew',sprites.size,'block sprites, pack icon and preview')
+for (const arg of process.argv.slice(2)) {
+  if (arg==='--check') continue
+  if (arg.endsWith('.png')) preview(arg,logo,minerals)
+  else if (arg.endsWith('.html')) {
+    const entries=[...sprites.keys()].sort().map(id=>{
+      const path=id.replace('/','/textures/block/')
+      const bytes=readFileSync('assets/'+path+'.png')
+      const width=bytes.readUInt32BE(16), frames=bytes.readUInt32BE(20)/width
+      assert(Number.isInteger(frames) && /^[a-z0-9_./-]+$/.test(id),id)
+      return {id,width,frames,image:'data:image/png;base64,'+bytes.toString('base64')}
+    })
+    const template=readFileSync('src/gallery.html','utf8')
+    write(arg,template.replace('/*SPRITES*/[]',JSON.stringify(entries)))
+  } else throw new Error('Expected --check or an output path ending in .png or .html')
+}

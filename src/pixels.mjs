@@ -2,7 +2,7 @@
 // Pixel grids are always row-major. Shading ramps run from shadow to light.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname } from 'node:path'
-import { crc32, deflateSync } from 'node:zlib'
+import { crc32, deflateSync, inflateSync } from 'node:zlib'
 import assert from 'node:assert/strict'
 
 function u32(n) {
@@ -18,11 +18,26 @@ function chunk(type, data) {
 export const files = new Set()
 export const sprites = new Map()
 export const checking = process.argv.includes('--check')
+
+// The writer emits exactly IHDR, IDAT, IEND. Node builds using a different
+// zlib version may encode the same scanlines differently.
+function scanlines(bytes) {
+  const data=bytes.subarray(41,-16)
+  assert(bytes.subarray(33,-12).equals(chunk('IDAT',data)), 'Invalid PNG image data')
+  const width=bytes.readUInt32BE(16), height=bytes.readUInt32BE(20)
+  return inflateSync(data,{maxOutputLength:height*(1+4*width)})
+}
+function sameFile(file,expected) {
+  const disk=readFileSync(file)
+  if (disk.equals(expected)) return true
+  return file.endsWith('.png') && disk.subarray(0,33).equals(expected.subarray(0,33)) &&
+    disk.subarray(-12).equals(expected.subarray(-12)) && scanlines(disk).equals(scanlines(expected))
+}
 export function write(file, bytes) {
   assert(!files.has(file), 'Duplicate output ' + file)
   files.add(file)
-  if (checking && (file.startsWith('assets/') || file==='pack.png')) {
-    assert(readFileSync(file).equals(Buffer.from(bytes)), 'Regenerate ' + file)
+  if (checking && (file.startsWith('assets/') || file==='pack.png' || file==='preview.png')) {
+    assert(sameFile(file,Buffer.from(bytes)), 'Regenerate ' + file)
   } else {
     mkdirSync(dirname(file), {recursive:true})
     writeFileSync(file, bytes)
@@ -87,6 +102,16 @@ export function block(namespace) {
     const frames = pixels.length/256
     assert(Number.isInteger(frames) && frames>=1, file)
     assert.equal(Boolean(metadata?.animation), frames>1, 'Frame count for '+file)
+    if (frames>1) {
+      const {frametime=1,frames:order=[]}=metadata.animation
+      assert(Number.isInteger(frametime) && frametime>=1,file)
+      for (const frame of order) {
+        const index=frame.index ?? frame, duration=frame.time ?? frametime
+        assert(Number.isInteger(index) && index>=0 && index<frames,file)
+        assert(Number.isInteger(duration) && duration>0,file)
+      }
+      for (let f=0;f<frames;f++) assert(pixels.slice(256*f,256*f+256).some(p=>p[3]),file+' blank frame '+f)
+    }
     png(file,pixels,16,16*frames)
     if (metadata) write(file+'.mcmeta', JSON.stringify(metadata,null,2)+'\n')
     return pixels

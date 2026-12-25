@@ -1,15 +1,46 @@
 # Pastoral Compat
 
-Original 16×16 mineral textures for Minecraft Java 26.1.2. Enable this pack above [Pastoral](https://modrinth.com/resourcepack/pastoral) and the mod resources. Pastoral is installed separately. This is an independent project.
+Modded landscapes for **Minecraft Java 26.1.2**. This independent companion to [Pastoral](https://modrinth.com/resourcepack/pastoral) includes 1,007 block textures and 53 animations across ten mods.
 
-GregTech Modern supplies the host stone and the material tints. This pack supplies ten mineral patterns, each with two layers for ordinary ores and two for emissive ores. It also replaces marble, red granite, gravel, surface rock and both Overworld titanium ores from Stellaris.
+![Pastoral Compat ore, stone, crystal, plant and crop samples](preview.png)
 
-## Using the pack
+## Installation
 
-Copy the folder into `resourcepacks` or put `pack.mcmeta`, `assets/`, `NOTICE.md` and `LICENSE` at the root of a ZIP. No build step is required.
+1. Install Pastoral separately. The reference version is [Beta 1.6.4](https://modrinth.com/resourcepack/pastoral/version/6W31UG4I).
+2. Copy this folder to `resourcepacks/`. For a ZIP, include `pack.mcmeta`, `pack.png`, `assets/`, `LICENSE` and `NOTICE.md` at the archive root.
+3. Open **Options → Resource Packs**. Enable both packs and place **Pastoral Compat** above **Pastoral** and mod resources.
 
-## Editing
+The textures are ready to use. No generator, shader or extra mod is required. Only installed mods use their corresponding resources.
 
-Edit the pixel grids in [draw.mjs](draw.mjs) and run `node draw.mjs` with Node 22.2 or newer. The script writes all 46 PNGs and four bloom metadata files. For a nearest-neighbor preview with illustrative tints, run `node draw.mjs ../preview.png`. The preview uses original stone backgrounds. In game GregTech picks up the active resource pack's terrain.
+## Coverage
 
-The entire pack and its source are licensed under [CC BY-NC-SA 4.0](LICENSE). See [credits](NOTICE.md). No Pastoral, GregTech Odyssey or Minecraft artwork is included.
+| Mod | Textures | Included |
+| --- | ---: | --- |
+| GregTech Modern | 179 | Two-layer ore masks, emissive and small deposits, surface indicators, stonework, concrete, asphalt and rubber trees |
+| Applied Energistics 2 | 33 | Sky stone, Certus quartz, buds, clusters, four budding damage stages and connected stonework |
+| Stellaris | 114 | Moon and Mars, minerals, lunar plants and vines, ice, space farm states and development-build texture names |
+| Stellaris Far Orbits | 33 | Planetary terrain and ores, Barnarda C trees and lunar cheese |
+| GTOCEuM Core | 18 | Planetary stone and soil aliases, obsidian variants, star stone and polished andesite |
+| Ars Nouveau | 90 | Archwood, fruit pods, sourceberry, magebloom and sourcestone |
+| Botania Revived | 364 | Livingrock, metamorphic stone, quartz, magical trees, flowers, mushrooms and grass |
+| Masterful Botany | 5 | Livingrock deposits, raw elementium and dreamwood leaves |
+| World of Silence | 109 | Sculk stone and echo slade deposits, masonry, four wood families, foliage, dripstone and kelp |
+| Farmer's Delight | 62 | Soil, compost, wild vegetables, cultivated growth stages and mushroom colonies |
+
+GregTech supplies the host block and both mineral tints at runtime. The first preview row illustrates the masks with sample colors. Stellaris titanium models use the active pack's stone and deepslate, including the deepslate end faces. The pack also supplies missing Mars iron ore and iridescent leaf sprites requested by mod models.
+
+Most sprites use 16×16 pixels per frame. Eight archfruit pods and four space farm sheets retain larger grids to fit their models. The archive includes alternate names and dormant layers, so the number of visible textures depends on mod versions and settings.
+
+## Drawing and checking the pack
+
+Edit the palettes and pixel grids in [src](src). Run these commands from the pack root with Node.js 22.2 or newer. No packages or input images are needed.
+
+| Command | Result |
+| --- | --- |
+| `node draw.mjs` | Regenerate all assets, the pack icon and the sample sheet. |
+| `node draw.mjs --check` | Verify the tracked artwork, model data, animation schedules, metadata and pack format without writing files. |
+| `node draw.mjs --check ../gallery.html` | Make a self-contained offline gallery with search, frame selection and a tiling view. |
+
+## License
+
+© 2026 aoi. The artwork, code and documentation are licensed under [CC BY-NC-SA 4.0](LICENSE). See [credits and attribution](NOTICE.md). Pastoral is distributed separately by FLower_Basket0721. This repository contains no copied Minecraft or GregTech Odyssey artwork.

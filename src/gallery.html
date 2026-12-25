@@ -1,0 +1,128 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pastoral Compat · Texture gallery</title>
+<style>
+  * {box-sizing:border-box}
+  body {margin:0 auto;padding:1.5rem;max-width:1400px;background:#18252a;color:#faead1;
+    font:16px/1.45 system-ui,sans-serif;color-scheme:dark}
+  h1 {font-size:1.7rem;margin:0 0 .2rem}
+  p {margin:0;color:#b7d1c3}
+  main {display:grid;gap:2rem;grid-template-columns:minmax(0,1fr) min(34%,384px);align-items:start;margin:1.5rem 0}
+  nav {display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin-bottom:1rem}
+  input,select,button {font:inherit;padding:.5rem .75rem;background:#27393c;color:inherit;border:1px solid #49605e;border-radius:6px}
+  button,select,label {cursor:pointer}
+  :focus-visible {outline:3px solid #f2bc75;outline-offset:2px}
+  input[type=search] {flex:1;min-width:10rem}
+  input[type=checkbox] {accent-color:#f2bc75}
+  button:disabled {opacity:.4;cursor:default}
+  button:hover:enabled,button[aria-pressed=true] {border-color:#f2bc75}
+  button[aria-pressed=true] {box-shadow:0 0 0 2px #f2bc75}
+  #grid {display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));margin-bottom:1rem}
+  #grid button {display:grid;align-content:start;min-width:0;padding:6px}
+  #grid small {margin-top:.4rem;font:12px/1.4 monospace;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+  .sprite {display:block;aspect-ratio:1;background-size:100% auto;background-repeat:no-repeat;image-rendering:pixelated}
+  aside {position:sticky;top:1rem}
+  #detail {background:repeating-conic-gradient(#2c3b40 0% 25%,#34464b 0% 50%) 50% / 24px 24px;display:grid}
+  #detail.tiled {grid-template-columns:repeat(3,1fr)}
+  #current {font:15px/1.4 monospace;overflow-wrap:anywhere;color:#f2bc75;display:block;margin:.8rem 0}
+  #range {width:100%;padding:0;margin:.7rem 0;accent-color:#f2bc75}
+  #count {margin-right:auto}
+  footer {font-size:.87rem;color:#b7d1c3}
+  a {color:inherit}
+  @media(max-width:780px) {
+    body {padding:1rem}
+    main {grid-template-columns:1fr;gap:1rem}
+    aside {grid-row:1;position:static}
+    #detail {width:min(100%,240px)}
+    #grid {grid-template-columns:repeat(auto-fill,minmax(68px,1fr))}
+  }
+</style>
+<h1>Pastoral Compat</h1>
+<p>Browse the original sprites. GregTech applies material colors and host rock in game.</p>
+<main>
+  <section>
+    <nav aria-label="Filters">
+      <input id="query" type="search" placeholder="Find a texture" aria-label="Find a texture">
+      <select id="mod" aria-label="Mod"><option value="">All mods</option></select>
+      <label><input type="checkbox" id="animated"> Animated</label>
+    </nav>
+    <nav aria-label="Pages">
+      <span id="count" role="status"></span>
+      <button id="previous">Previous</button><button id="next">Next</button>
+    </nav>
+    <div id="grid"></div>
+  </section>
+  <aside id="inspector">
+    <div id="detail"></div>
+    <code id="current"></code>
+    <p id="info"></p>
+    <input id="range" type="range" aria-label="Animation frame" min="0" value="0">
+    <label><input type="checkbox" id="tile"> Tile 3 × 3</label>
+  </aside>
+</main>
+<footer>© 2026 aoi · <a href="https://github.com/ajtn123/pastoral-compat">Pastoral Compat</a> ·
+  <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> ·
+  Companion to <a href="https://modrinth.com/resourcepack/pastoral">Pastoral by FLower_Basket0721</a>
+</footer>
+<script>
+  const entries=/*SPRITES*/[]
+  const get=id=>document.getElementById(id)
+  const query=get('query'), mod=get('mod'), animated=get('animated'), grid=get('grid')
+  const tile=get('tile'), range=get('range'), detail=get('detail')
+  let page=0, selected
+  const perPage=48
+  for (const key of new Set(entries.map(x=>x.id.split('/')[0]))) mod.add(new Option(key,key))
+  function image(entry,frame=0) {
+    const span=document.createElement('span')
+    span.className='sprite'
+    span.style.backgroundImage='url("'+entry.image+'")'
+    span.style.backgroundPositionY=100*frame/Math.max(1,entry.frames-1)+'%'
+    return span
+  }
+  function inspect() {
+    if (!selected) return
+    detail.classList.toggle('tiled',tile.checked)
+    detail.replaceChildren(...Array.from({length:tile.checked?9:1},()=>image(selected,+range.value)))
+    get('info').textContent=selected.width+' × '+selected.width+' px'+(selected.frames>1?
+      ' · Frame '+(+range.value+1)+' of '+selected.frames:'')
+  }
+  function choose(entry,button) {
+    selected=entry
+    for (const b of grid.children) b.setAttribute('aria-pressed',String(b===button))
+    get('current').textContent=entry.id.replace('/',':block/')
+    range.hidden=entry.frames===1
+    range.max=entry.frames-1
+    range.value=0
+    inspect()
+  }
+  function render() {
+    const terms=query.value.toLowerCase().trim().split(/\s+/)
+    const filtered=entries.filter(e=>(!mod.value||e.id.startsWith(mod.value+'/'))&&
+      (!animated.checked||e.frames>1)&&terms.every(t=>e.id.includes(t)))
+    const start=page*perPage, slice=filtered.slice(start,start+perPage)
+    get('previous').disabled=page===0
+    get('next').disabled=start+perPage>=filtered.length
+    get('count').textContent=slice.length?(start+1)+'–'+(start+slice.length)+' of '+filtered.length:'No matching textures'
+    get('inspector').hidden=!slice.length
+    grid.replaceChildren()
+    for (const entry of slice) {
+      const button=document.createElement('button'), label=document.createElement('small')
+      button.title=entry.id
+      button.setAttribute('aria-label',entry.id)
+      label.textContent=entry.id.split('/').pop()
+      button.append(image(entry),label)
+      button.onclick=()=>choose(entry,button)
+      grid.append(button)
+    }
+    if (slice.length) choose(slice[0],grid.firstChild)
+  }
+  for (const field of [query,mod,animated]) field.oninput=()=>{page=0;render()}
+  get('previous').onclick=()=>{page--;render()}
+  get('next').onclick=()=>{page++;render()}
+  tile.oninput=range.oninput=inspect
+  render()
+</script>
+</html>

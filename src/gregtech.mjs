@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: CC-BY-NC-SA-4.0
-import {block, clear, grid, mix, rgb, shade, tile} from './pixels.mjs'
-import {granite, marble, rock, stone as host, vein, inset} from './minerals.mjs'
+import {block, clear, grid, mix, rgb, shade, sprites, tile} from './pixels.mjs'
+import {granite, marble, rock, stone as host, vein} from './minerals.mjs'
 import {bricks, chisel, cobble, cracks, grain, moss, panel, ramp, smooth, stone} from './stone.mjs'
 
 const put = block('gtceu')
@@ -71,7 +71,18 @@ export function gregtech() {
       if (!small || !['paper','powder'].includes(name)) overlay(name,small,true)
     }
     const tint = rgb(color)
-    preview.push(inset(host,vein(name),v=>tint.map((c,i)=>i===3?255:Math.min(255,Math.round(c*[0,.43,.62,.80,.95,1.04,1.17][v])))))
+    // Show the actual two masks, with sample tints. Only the game knows
+    // the material and host for a particular block.
+    let sample=host
+    for (const suffix of ['','_layer2']) {
+      const layer=sprites.get('gtceu/material_sets/'+name+'/ore'+suffix)
+      const color=suffix?mix(tint,rgb('fff8de'),.42):tint
+      sample=layer.map((p,i)=>{
+        const shaded=color.map((v,k)=>k===3?255:Math.round(v*p[k]/255))
+        return mix(sample[i],shaded,p[3]/255)
+      })
+    }
+    preview.push(sample)
   }
   // The gravel lies flat under a handful of tinted 3D pebbles.
   put('stones/gravel',tile('554d4c 6b6261 79706b 89817b 99918b afa59a',`
