@@ -93,7 +93,10 @@ export function gregtech() {
 ................`))
   put('stones/surface_rock_stone',rock.map(p=>mix(p,rgb('ffffff'),.70)))
   put('stones/asphalt/asphalt',stone(ramp('18181b 28272b 454145'),'ash',4))
-  masonry('marble',ramp('a59e92 ddd6c9 fbf7ef'),grain(marble,28,.44),0)
+  const limestone=put('marble',grain(marble,28,.44))
+  masonry('marble',ramp('a59e92 ddd6c9 fbf7ef'),limestone,0)
+  const aggregate=stone(ramp('3d3b39 69665b 948b77'),'clast',6)
+  put('reinforced_stone',panel(aggregate,'trbl',2))
   masonry('red_granite',ramp('673e3b a46052 d48a70'),grain(granite,39,.63),2)
   for (const [name,s,pattern,i] of [
     ['basalt','292731 47454b 605f65','shale',1],

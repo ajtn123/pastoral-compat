@@ -46,7 +46,10 @@ export function quartz() {
   put('smooth_quartz_block',crystal)
   put('quartz_bricks',bricks(milky))
   const column=pillar(milky)
-  put('quartz_pillar_bottom',column.end)
+  // Athena selects these three side faces at different heights. Keep
+  // the vertical fluting continuous where adjacent blocks meet.
+  put('quartz_pillar_top',panel(column.side,'t'))
+  put('quartz_pillar_bottom',panel(column.side,'b'))
   put('quartz_pillar_side',column.side)
   put('chiseled_quartz_block_top',chisel(milky,1))
   put('chiseled_quartz_block_side',chisel(milky,0))

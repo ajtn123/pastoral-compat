@@ -1,0 +1,8 @@
+{
+  "parent": "stellaris:block/titanium_ore",
+  "textures": {
+    "side": "minecraft:block/deepslate",
+    "end": "minecraft:block/deepslate_top",
+    "ore": "stellaris:block/deepslate_titanium_ore"
+  }
+}

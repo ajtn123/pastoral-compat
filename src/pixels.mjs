@@ -43,7 +43,9 @@ export function png(file, pixels, width = 16, height = 16) {
   ])
   if (file.startsWith('assets/')) {
     assert(pixels.some(p=>p[3]), 'Empty texture '+file)
-    sprites.set(file.split('/')[1]+'/'+file.split('textures/block/')[1].slice(0,-4),pixels.slice(0,256))
+    const firstFrame = width===16 ? pixels.slice(0,256) :
+      grid((x,y)=>pixels[Math.floor(y*width/16)*width+Math.floor(x*width/16)])
+    sprites.set(file.split('/')[1]+'/'+file.split('textures/block/')[1].slice(0,-4),firstFrame)
   }
   write(file, bytes)
 }

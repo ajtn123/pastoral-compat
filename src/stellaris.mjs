@@ -1,12 +1,42 @@
 // SPDX-License-Identifier: CC-BY-NC-SA-4.0
-import {animated,block,clear,grid,mix,palette,shade,stamp,tile} from './pixels.mjs'
-import {metal} from './minerals.mjs'
+import {animated,at,block,clear,grid,mix,palette,png,shade,stamp,tile,write} from './pixels.mjs'
+import {metal,vein} from './minerals.mjs'
 import {bricks,chisel,cobble,cracks,crater,ore,panel,pillar,ramp,smooth,stone} from './stone.mjs'
 import {bark,foliage,grass,planks,rings,sapling} from './trees.mjs'
 import {cluster} from './quartz.mjs'
 import {orbits} from './orbits.mjs'
 
 const put = block('stellaris')
+// Use the active pack's rock faces under cutout deposits, including the
+// separate top and bottom of deepslate. Item models inherit these faces.
+function titanium() {
+  const cube=overlay=>{
+    const faces={}
+    for (const side of ['down','up','north','south','east','west']) {
+      const face=(side==='up' || side==='down')?'end':'side'
+      faces[side]={texture:overlay?'#ore':'#'+face,cullface:side}
+    }
+    return {from:[0,0,0],to:[16,16,16],faces}
+  }
+  for (const deep of [false,true]) {
+    const name=deep?'deepslate_titanium_ore':'titanium_ore'
+    const dots=vein('titanium')
+    const colors=deep ? metal.map(c=>shade(c,7)) : metal
+    const rim=palette(deep?'35343b 55545b':'646368 969499')
+    put(name,grid((x,y,i)=>{
+      if (dots[i]) return colors[dots[i]-1]
+      if (dots[i+16] || (x<15 && dots[i+1])) return rim[0]
+      if (dots[i-16] || (x && dots[i-1])) return rim[1]
+      return clear
+    }))
+    const model=deep ? {parent:'stellaris:block/titanium_ore',
+      textures:{side:'minecraft:block/deepslate',end:'minecraft:block/deepslate_top',ore:'stellaris:block/'+name}} :
+      {parent:'minecraft:block/block',
+        textures:{particle:'#side',side:'minecraft:block/stone',end:'#side',ore:'stellaris:block/'+name},
+        elements:[cube(false),cube(true)]}
+    write('assets/stellaris/models/block/'+name+'.json',JSON.stringify(model,null,2)+'\n')
+  }
+}
 function column(name,base,cap='end') {
   const p=pillar(base)
   put(name+'_side',p.side)
@@ -20,6 +50,15 @@ function mars() {
   const mars = put('mars_stone',stone(rust,'ledge',5))
   // This model exists in 2.0.12 even though the mod has no sprite at its path.
   put('mars_stone_iron_ore',ore(mars,'iron'))
+  // The development build has a second, lighter set of Mars blocks.
+  put('mars_iron_ore',ore(mars,'iron'))
+  put('mars_tharsite_ore',ore(mars,tharsite,'diamond'))
+  const plain=smooth(mars,rust)
+  put('polished_mars_stone',panel(plain))
+  put('mars_stone_bricks',bricks(plain))
+  put('cracked_mars_stone_bricks',cracks(bricks(plain)))
+  put('chiseled_mars_stone_bricks',chisel(plain))
+  column('mars_pillar',plain)
   put('mars_cobblestone',cobble(rust))
   put('mars_sand',stone(ramp('773c31 a54d36 c36648'),'dune',4))
   put('mars_rock',stone(ramp('904a32 c96c39 df9752'),'tuff',2))
@@ -74,7 +113,7 @@ function moon() {
   put('moon_titanium_ore',ore(basalt,metal,'titanium'))
   put('novite_ore',ore(basalt,novite,'quartz'))
   for (const [name,c] of Object.entries({desh,novite,titanium:metal})) {
-    put('raw_'+name+'_block',cobble(c).map((p,i)=>mix(p,c[3],i%5===0?.25:.1)))
+    put('raw_'+name+'_block',cobble(c).map((p,i)=>mix(p,c[3],i%5===0 ? .25 : .1)))
   }
   put('ash_layer',stone(ramp('2e2e36 414047 585759'),'ash',3))
   put('ash_stone',stone(ramp('282831 45434a 615e60'),'clast',1))
@@ -215,6 +254,29 @@ function flowers() {
 function ice() {
   const blue=ramp('5b78ad 9bb9e2 d5e6f4')
   const base=smooth(stone(blue,'frost',3),blue)
+  const glaze=stone(blue,'frost',1)
+  for (let i=0;i<4;i++) {
+    const split=cracks(glaze,i)
+    put('brittle_ice_'+i,split.map((p,j)=>[...p.slice(0,3),p===glaze[j]?164:255]))
+  }
+  put('ice_crystal',cluster(blue,3),{texture:{mipmap_strategy:'strict_cutout'}})
+  for (const [name,widths] of [
+    ['base',[7,7,7,6,6,6,6,6,5,5,5,5,4,4,4,4]],
+    ['middle',[4,4,4,4,4,3,3,3,3,3,3,3,4,4,4,4]],
+    ['frustum',[4,4,4,4,4,4,4,4,3,3,3,3,3,3,3,3]],
+    ['tip',[3,3,3,3,3,2,2,2,2,1,1,1,1,0,0,0]],
+    ['tip_merge',[3,3,3,3,3,3,2,2,2,2,2,2,2,2,2,2]]
+  ]) {
+    put('icicle_'+name,grid((x,y)=>{
+      const w=widths[y]
+      if (x<8-w || x>=8+w) return clear
+      const shine=x===8-w || x===6 || (x===9 && y%5<2)
+      return blue[shine?5:x===7+w?1:x%3+2]
+    }))
+  }
+  put('icicle_top',glaze)
+  const fringe=[11,14,10,7,11,9,5,6,9,12,10,8,3,7,9,12]
+  put('icicle_side',grid((x,y,i)=>y<fringe[x]?glaze[i]:clear))
   put('packed_ice_bricks',bricks(base))
   put('polished_packed_ice',panel(base))
   column('packed_ice_pillar',base)
@@ -229,10 +291,48 @@ function ice() {
   put('astrum_vitreus_block',panel(prism))
 }
 
+// Space farm UVs describe a 12x16 planter with a narrow raised lip. Draw all
+// four states on the same 64x64 atlas so only the bed and indicator change.
+function planters() {
+  const iron=palette('21313b 32464f 4b6165 62797b 8ca09a afc0ae')
+  const soil=stone(ramp('5e4031 896047 af875e'),'earth',2)
+  const furrows=grid((x,y,i)=>shade(soil[i],[-15,-37,-3,-7][x%4]))
+  const water=stone(ramp('1c4e6f 337aa1 70bfc3'),'shale',3)
+  const bed=stone(iron,'ash')
+  const signals=palette('5e7478 ecb46a a1cf67 7ae1ee')
+  for (const [state,[name,surface]] of [['main',bed],['dirt',soil],['farmland',furrows],['water',water]].entries()) {
+    const sheet=Array(64*64).fill(clear)
+    const set=(x,y,p)=>sheet[x+64*y]=p
+    for (let face=0;face<4;face++) {
+      for (let y=0;y<16;y++) for (let x=0;x<12;x++) {
+        const a=Math.min(x,11-x), b=Math.min(y,15-y)
+        let tone=b===0?4:b===1?1:a===0?2:a===1?3:b===2?0:2
+        if (a===1 && (y===2 || y===13)) tone=5
+        if (a>=3 && y>=6 && y<=10) tone=y%2===0?0:3
+        if (a>=2 && y===12) tone=1
+        const led=(x===5 || x===6) && y===4
+        set(x+(face%2)*12,y+(face>>1)*16,led?signals[state]:iron[tone])
+      }
+    }
+    for (let y=0;y<12;y++) for (let x=0;x<12;x++) {
+      const edge=Math.min(x,y,11-x,11-y)
+      set(x+24,y,edge<2 ? iron[edge?2:4] : surface[at(x+2,y+2)])
+      set(x+24,y+12,iron[edge===1?0:2])
+    }
+    for (let i=0;i<12;i++) {
+      set(36+i,0,iron[i%9===0?5:4])
+      set(36,i,iron[i%7===0?5:4])
+    }
+    png('assets/stellaris/textures/block/space_farm_'+name+'.png',sheet,64,64)
+  }
+}
+
 export function space() {
+  titanium()
   moon()
   mars()
   forest()
   flowers()
   ice()
+  planters()
 }

@@ -83,26 +83,31 @@ export function planks(colors) {
 
 export function foliage(colors,variant=0,dense=false) {
   const leaves = tile(colors,`
-2.1234..3241.342
-.34421.4532.3431
-4521.23432.453.1
-431.4521.2342.34
-2123432.45.1.432
-.451.14343312431
-343.2432.21.322.
-21.45314.2341.13
-.1242.342453.343
-3441.443132.4521
-5312.32.241342.4
-21344.1432.21.43
-1.452.3431.34532
-3421.432.24531.1
-432.34123431.134
-.12341.451.12432`)
-  // Short clumps break up the lines where several crowns touch.
-  stamp(leaves,colors,2,4,'..32/4521/231/1')
-  stamp(leaves,colors,10,11,'3.4/4531/21')
-  stamp(leaves,colors,5,12,'15/321')
+21..1432.343.432
+1.34.221.432.211
+..454132.211..3.
+43432243.1.34343
+3211.35431124532
+.143.2321.34332.
+..234211..4421..
+43.121343.21.344
+332.3443223..254
+241.4321.3442123
+12..21.3.2321..1
+.343.1432.11.33.
+2453234431.2344.
+2321.2321.345321
+11.43211..4321.3
+3..3443.3211..34`)
+  // Alternate where light breaks through a crown so that nearby trees
+  // can share a palette without repeating a diagonal band across the canopy.
+  if (variant%3===1) {
+    stamp(leaves,colors,8,6,'3..3/4312/231/11')
+    stamp(leaves,colors,14,11,'43/243/131')
+  } else if (variant%3===2) {
+    stamp(leaves,colors,0,5,'343/254/12')
+    stamp(leaves,colors,9,10,'34/442/21')
+  }
   const crown=shift(variant%2?flip(leaves):leaves,3*variant,5*variant)
   if (dense) {
     for (const [x,y] of [[1,1],[5,7],[11,4],[9,13]]) stamp(crown,colors,x,y,'..34/4542/211/10')
