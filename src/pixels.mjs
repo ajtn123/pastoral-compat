@@ -17,6 +17,9 @@ function chunk(type, data) {
 
 export const files = new Set()
 export const sprites = new Map()
+// The gallery needs a thumbnail. Material maps need the full, unscaled sheet.
+export const blocks = new Map()
+export const inlays = new WeakMap()
 export const checking = process.argv.includes('--check')
 
 // The writer emits exactly IHDR, IDAT, IEND. Node builds using a different
@@ -26,6 +29,18 @@ function scanlines(bytes) {
   assert(bytes.subarray(33,-12).equals(chunk('IDAT',data)), 'Invalid PNG image data')
   const width=bytes.readUInt32BE(16), height=bytes.readUInt32BE(20)
   return inflateSync(data,{maxOutputLength:height*(1+4*width)})
+}
+// Read the encoded channels directly. Decoding into a premultiplied canvas
+// would erase reflectance and gloss wherever emission (alpha) is zero.
+export function firstFrame16(path) {
+  const bytes=readFileSync(path)
+  assert.equal(bytes.readUInt32BE(16),16,path)
+  const data=scanlines(bytes)
+  return grid((x,y)=>{
+    const i=y*65+x*4+1
+    assert.equal(data[y*65],0,path)
+    return Array.from(data.subarray(i,i+4))
+  })
 }
 function sameFile(file,expected) {
   const disk=readFileSync(file)
@@ -57,7 +72,7 @@ export function pngBytes(pixels,width=16,height=16,file='preview') {
     chunk('IDAT', deflateSync(raw)), chunk('IEND', Buffer.alloc(0))
   ])
 }
-export function png(file, pixels, width = 16, height = 16) {
+export function png(file, pixels, width = 16, height = 16, animation) {
   const bytes=pngBytes(pixels,width,height,file)
   if (file.startsWith('assets/')) {
     assert(pixels.some(p=>p[3]), 'Empty texture '+file)
@@ -66,6 +81,7 @@ export function png(file, pixels, width = 16, height = 16) {
     const match = /^assets\/([a-z0-9_]+)\/textures\/((?:block|item)\/[a-z0-9_./-]+)\.png$/.exec(file)
     assert(match,'Unexpected texture path '+file)
     sprites.set(match[1]+':'+match[2],firstFrame)
+    if (match[2].startsWith('block/')) blocks.set(file,{pixels,width,animation})
   }
   write(file, bytes)
 }
@@ -119,11 +135,18 @@ function sprite(namespace, kind) {
       }
       for (let f=0;f<frames;f++) assert(pixels.slice(256*f,256*f+256).some(p=>p[3]),file+' blank frame '+f)
     }
-    png(file,pixels,16,16*frames)
+    png(file,pixels,16,16*frames,metadata?.animation)
     if (metadata) write(file+'.mcmeta', JSON.stringify(metadata,null,2)+'\n')
     return pixels
   }
 }
 export function animated(count, draw) {
-  return Array.from({length:count},(_,frame)=>draw(frame)).flat()
+  const frames=Array.from({length:count},(_,frame)=>draw(frame))
+  const sheet=frames.flat()
+  if (inlays.has(frames[0])) {
+    const shape=inlays.get(frames[0])
+    for (const frame of frames) assert.deepEqual(inlays.get(frame),shape,'Moving mineral inlay')
+    inlays.set(sheet,shape)
+  }
+  return sheet
 }

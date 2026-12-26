@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: CC-BY-NC-SA-4.0
-import {animated,at,block,clear,grid,mix,palette,png,shade,stamp,tile,write} from './pixels.mjs'
+import {animated,at,block,clear,grid,inlays,mix,palette,png,shade,stamp,tile,write} from './pixels.mjs'
 import {metal,vein} from './minerals.mjs'
 import {bricks,chisel,cobble,cracks,crater,ore,panel,pillar,ramp,smooth,stone} from './stone.mjs'
 import {bark,foliage,grass,planks,rings,sapling} from './trees.mjs'
@@ -23,12 +23,14 @@ function titanium() {
     const dots=vein('titanium')
     const colors=deep ? metal.map(c=>shade(c,7)) : metal
     const rim=palette(deep?'35343b 55545b':'646368 969499')
-    put(name,grid((x,y,i)=>{
+    const overlay=grid((x,y,i)=>{
       if (dots[i]) return colors[dots[i]-1]
       if (dots[i+16] || (x<15 && dots[i+1])) return rim[0]
       if (dots[i-16] || (x && dots[i-1])) return rim[1]
       return clear
-    }))
+    })
+    inlays.set(overlay,dots)
+    put(name,overlay)
     const model=deep ? {parent:'stellaris:block/titanium_ore',
       textures:{side:'minecraft:block/deepslate',end:'minecraft:block/deepslate_top',ore:'stellaris:block/'+name}} :
       {parent:'minecraft:block/block',

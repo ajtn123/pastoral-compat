@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: CC-BY-NC-SA-4.0
-import {at, grid, mix, palette, shade, stamp, tile} from './pixels.mjs'
+import {at, grid, inlays, mix, palette, shade, stamp, tile} from './pixels.mjs'
 import {inset, vein} from './minerals.mjs'
 
 // Six values leave room for a chipped edge and a small sunlit facet.
@@ -218,6 +218,7 @@ export function ore(host, color, shape=mineralShapes[color] ?? color) {
       if (pattern[i]) ore[i]=patina[Math.min(3,pattern[i]-1)]
     }
   }
+  inlays.set(ore,pattern)
   return ore
 }
 

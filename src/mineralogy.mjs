@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: CC-BY-NC-SA-4.0
 import assert from 'node:assert/strict'
-import {block,clear,grid,rgb,sprites} from './pixels.mjs'
+import {block,clear,grid,inlays,rgb,sprites} from './pixels.mjs'
 import {facets} from './facets.mjs'
 import {ramp,stone} from './stone.mjs'
 import {stone as grey} from './minerals.mjs'
@@ -18,13 +18,16 @@ const rocks={
   basalt:stone(ramp('39393e 565960 75767f'),'rift',3),
   endstone:stone(ramp('a8927e bca88f d2c0a9'),'clast',1)
 }
+export function rockSprite(host) {
+  if (host==='living_rock') return 'botania:block/livingrock'
+  if (host==='echo_slade') return 'world_of_silence:block/echo_slade'
+  if (host==='sculkstone') return 'world_of_silence:block/x-ray'
+  const namespace=['moon_stone','mars_stone'].includes(host)?'stellaris':'stellaris_far_orbits'
+  return namespace+':block/'+host
+}
 function sampleHost(host) {
   if (rocks[host]) return rocks[host]
-  if (host==='living_rock') return sprites.get('botania:block/livingrock')
-  if (host==='echo_slade') return sprites.get('world_of_silence:block/echo_slade')
-  if (host==='sculkstone') return sprites.get('world_of_silence:block/x-ray')
-  const namespace=['moon_stone','mars_stone'].includes(host)?'stellaris':'stellaris_far_orbits'
-  return sprites.get(namespace+':block/'+host)
+  return sprites.get(rockSprite(host))
 }
 
 function place(path,shapes,points) {
@@ -56,6 +59,9 @@ function layers(path,face,accents) {
     assert(color,path+' lacks an accent for '+key)
     return rgb(color)
   })
+  // All three cutouts belong to one surface, including the painted edge pixels.
+  const relief=face.map(c=>c==='.'?0:c==='*'?6:c==='+'?2:1+'123456abcdef'.indexOf(c)%6)
+  for (const pixels of [primary,secondary,paint]) inlays.set(pixels,relief)
   put(path,primary)
   if (secondary.some(p=>p[3])) put(path+'_secondary',secondary)
   if (paint.some(p=>p[3])) put(path+'_overlay',paint)

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: CC-BY-NC-SA-4.0
-import {animated, at, block, clear, flip, grid, mix, palette, shade, stamp, tile} from './pixels.mjs'
+import {animated, at, block, clear, flip, grid, inlays, mix, palette, shade, stamp, tile} from './pixels.mjs'
 import {bricks, chisel, cobble, ore, oreColors, panel, ramp, smooth, stone} from './stone.mjs'
 import {vein} from './minerals.mjs'
 import {foliage, tree} from './trees.mjs'
@@ -27,7 +27,10 @@ function geology() {
     ['ironoree',palette(oreColors.iron),'dull'],['lapis-ore',palette(oreColors.lapis),'lapis'],
     ['oreoverlay',silenceOre,'flint'],['resonanz_quarz_overlay',resonance,'quartz'],
     ['sculk_overlay',sculk,'powder']
-  ]) put(name,vein(shape).map(v=>v?c[v-1]:clear))
+  ]) {
+    const dots=vein(shape)
+    inlays.set(put(name,dots.map(v=>v?c[v-1]:clear)),dots)
+  }
   const lower=ramp('09151f 182f3a 304a58')
   const deep=put('echo_slade',stone(lower,'shale',1))
   put('echo_slide',panel(smooth(deep,lower)))

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: CC-BY-NC-SA-4.0
 import assert from 'node:assert/strict'
-import {block, clear, grid, mix, rgb, shade, sprites, tile} from './pixels.mjs'
+import {block, clear, grid, inlays, mix, rgb, shade, sprites, tile} from './pixels.mjs'
 import {granite, marble, rock, stone as host, vein} from './minerals.mjs'
 import {bricks, chisel, cobble, cracks, grain, moss, panel, ramp, smooth, stone} from './stone.mjs'
 
@@ -35,6 +35,7 @@ function overlay(name, small, glow) {
       if (!v && secondary && (dots[i+16] || (i%16 !== 15 && dots[i+1]))) return [30,30,30,64]
       return clear
     })
+    inlays.set(pixels,dots)
     put(path+(secondary?'_layer2':''),pixels,useBloom && !secondary ? bloom : undefined)
   }
   const base=sprites.get('gtceu:block/'+path)

@@ -53,6 +53,10 @@
   dialog h2 {font-size:1rem;margin:0}
   dialog .sprite {background-color:#2b4044;width:min(100%,320px,55vh);margin:.6rem auto}
   dialog input {width:100%;padding:0;accent-color:#f2bc75}
+  #lighting label {display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+  #lighting select {flex:1;min-width:0}
+  #lighting p {margin-top:.5rem;font-size:.82rem}
+  #lighting output {font-variant-numeric:tabular-nums}
   footer {font-size:.87rem;color:#b7d1c3}
   a {color:inherit}
   @media(max-width:780px) {
@@ -75,7 +79,7 @@
   </nav>
 </header>
 <section id="guide" aria-label="Minerals">
-  <p>Compare two ore layouts with the host rock and custom item icons. Vanilla rocks are illustrative. Select any sample to enlarge it.</p>
+  <p>Select a block to inspect its material maps and move the light across the facets. Vanilla rocks are illustrative.</p>
   <nav aria-label="Mineral filters">
     <input id="find" type="search" placeholder="Find a mineral, family or group" aria-label="Find a mineral, family or group">
     <select id="host" aria-label="Host rock"><option value="">All host rocks</option></select>
@@ -90,6 +94,22 @@
   <dialog id="enlargement" aria-labelledby="caption">
     <header><h2 id="caption"></h2><form method="dialog"><button>Close</button></form></header>
     <div id="large"></div>
+    <div id="lighting" hidden>
+      <label>View
+        <select id="mode">
+          <option value="color">Base color</option>
+          <option value="light">Directional light</option>
+          <option value="normal">Normal map</option>
+          <option value="gloss">Smoothness</option>
+          <option value="emission">Emission</option>
+        </select>
+      </label>
+      <div id="sun" hidden>
+        <label for="angle">Light angle <output id="degrees" for="angle"></output></label>
+        <input id="angle" type="range" min="-75" max="75" value="-38">
+        <p>Illustrative lighting. Photon also uses the surrounding world.</p>
+      </div>
+    </div>
     <input id="glint" type="range" aria-label="Reflection frame" min="0" value="0">
   </dialog>
 </section>
@@ -123,7 +143,8 @@
   Companion to <a href="https://modrinth.com/resourcepack/pastoral">Pastoral by FLower_Basket0721</a>
 </footer>
 <script>
-  const {entries,rows,rocks}=/*CATALOG*/{}
+  const {entries,rows,rocks,lighting}=/*CATALOG*/{}
+  /*LIGHTING*/
   const get=id=>document.getElementById(id)
   const query=get('query'), mod=get('mod'), kind=get('kind'), animated=get('animated'), grid=get('grid')
   const tile=get('tile'), range=get('range'), detail=get('detail')
@@ -149,6 +170,43 @@
     row.name=row.name||pretty(row.id)
     row.search=[row.id,row.name,row.host,row.scope,...(row.relatives||[])].join(' ').replaceAll('_',' ').toLowerCase()
   }
+  // The maps are stored once per host and layout, independent of the GT tint.
+  function lightBox(caption,entry) {
+    const mode=get('mode'),angle=get('angle')
+    const canvas=document.createElement('canvas')
+    canvas.width=canvas.height=16
+    canvas.className='sprite'
+    canvas.setAttribute('aria-label',caption)
+    const ctx=canvas.getContext('2d')
+    const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0))
+    const rock=bytes(lighting.hosts[entry.host])
+    const facets=entry.scope && bytes(lighting.facets[entry.scope][entry.index])
+    const source=new Image()
+    let colors
+    function renderLight() {
+      get('sun').hidden=mode.value!=='light'
+      get('degrees').textContent=angle.value+'°'
+      if (!colors) return
+      if (mode.value==='color') return ctx.putImageData(colors,0,0)
+      const result=ctx.createImageData(16,16)
+      for (let i=0;i<256;i++) {
+        const map=facets && facets[6*i+3]?facets:rock
+        const rgb=Array.from(colors.data.subarray(4*i,4*i+3))
+        result.data.set(relight(rgb,map.subarray(6*i,6*i+6),+angle.value,mode.value),4*i)
+        result.data[4*i+3]=255
+      }
+      ctx.putImageData(result,0,0)
+    }
+    mode.oninput=angle.oninput=renderLight
+    get('large').replaceChildren(canvas)
+    renderLight()
+    source.onload=()=>{
+      ctx.drawImage(source,0,0)
+      colors=ctx.getImageData(0,0,16,16)
+      renderLight()
+    }
+    source.src=entry.image
+  }
   function enlarge(caption,entry) {
     const frame=get('glint')
     get('caption').textContent=caption
@@ -156,7 +214,9 @@
     frame.max=entry.frames-1
     frame.value=0
     frame.oninput=()=>get('large').replaceChildren(image(entry,+frame.value))
-    frame.oninput()
+    get('lighting').hidden=!entry.host
+    if (entry.host) lightBox(caption,entry)
+    else frame.oninput()
     get('enlargement').showModal()
   }
   function strip(row) {
@@ -171,8 +231,8 @@
       (row.scope.includes('/hosts/')?' · Host variant':'')
     const band=document.createElement('div')
     band.className='strip'
-    const still=image=>({image,frames:1})
-    const blocks=[['Host',still(rocks[row.host])],['First',still(row.views[0])],['Second',still(row.views[1])]]
+    const still=(image,index)=>({image,frames:1,host:row.host,scope:index===undefined?null:row.scope,index})
+    const blocks=[['Host',still(rocks[row.host])],['First',still(row.views[0],0)],['Second',still(row.views[1],1)]]
     for (const group of [blocks,row.items]) {
       if (!group.length) continue
       const figures=document.createElement('div')

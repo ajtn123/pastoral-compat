@@ -10,7 +10,15 @@ Modded landscapes and mineral specimens for **Minecraft Java 26.1.2**. This inde
 2. Copy this folder to `resourcepacks/`. For a ZIP, include `pack.mcmeta`, `pack.png`, `assets/`, `LICENSE` and `NOTICE.md` at the archive root.
 3. Open **Options → Resource Packs**. Enable both packs and place **Pastoral Compat** above **Pastoral** and mod resources.
 
-The textures are ready to use. No generator, shader or extra mod is required. Only installed mods use their corresponding resources.
+The color textures work without shaders. For the optional surface effects, use Iris and a shader pack that supports LabPBR. The maps for vanilla blocks match Pastoral Beta 1.6.4. They may be misaligned with a different base pack.
+
+## Materials and lighting
+
+Pastoral Compat supplies **1,989 pairs** of normal and specular maps. They follow all 1,375 modded block textures and 614 of Pastoral's own tiles, including ore veins, stonework, wood, concrete, glass and metals. The base pack still supplies the vanilla colors. Items keep their painted highlights.
+
+In Photon 1.4, open **Shader Pack Settings → Materials**. Enable **Normal Mapping** and **Specular Mapping**. Keep **Texture Format** on **LabPBR** and **Parallax Occlusion Mapping** off. Every height channel is flat so a deposit stays registered with its host rock. No shader files need patching.
+
+The generator draws each mineral as a continuous surface before separating the tint and highlight layers. Gems catch narrow reflections, sands stay dull and the four Anima Leyline minerals have luminous accents. Animated maps use the same frames and timing as the color sheet. The profiles live in [materials.mjs](src/materials.mjs).
 
 ## Coverage
 
@@ -44,15 +52,17 @@ The [inventory artwork](src/specimen-items.mjs) uses painted overlays for select
 
 ## Drawing and checking the pack
 
-Edit the palettes and pixel grids in [src](src). Run these commands from the pack root with Node.js 22.2 or newer. No packages or input images are needed.
+Edit the palettes and pixel grids in [src](src). Run these commands from the pack root with Node.js 22.2 or newer. Normal builds use the checked-in relief swatches and require no packages or source images.
 
 | Command | Result |
 | --- | --- |
 | `node draw.mjs` | Regenerate all assets, the pack icon and the sample sheet. |
-| `node draw.mjs --check` | Verify the tracked artwork, model data, animation schedules, metadata and pack format without writing files. |
+| `node draw.mjs --check` | Verify the tracked artwork, model data, maps, facet alignment, light response, animation schedules and pack format without writing files. |
 | `node draw.mjs --check ../gallery.html` | Make a self-contained offline gallery with one example per design and a browser for all textures. |
 
-In **Minerals**, compare the bare rock, both ore layouts and the available item art. Select **Actual size** to check the silhouettes at 16×16 or click a sample to enlarge it. Drag the frame slider on an exquisite gem to inspect the reflection. **All textures** shows the individual layers and can tile any frame.
+In **Minerals**, select a rock or ore. Choose **Directional light** and move the light across the facets, or inspect the normals, smoothness and emission individually. The preview uses a single white light and the first frame of each host. It omits environmental reflections and post-processing. Drag the frame slider on an exquisite gem to inspect the reflection. **All textures** shows the individual color layers and can tile any frame.
+
+To verify the 614 base-pack swatches against the original archive, run `node src/import-pastoral.mjs "path/to/Pastoral Beta 1.6.4.zip" --check` with JDK 17 or newer. Omit `--check` to refresh the swatches, then run `node draw.mjs`. The importer checks the release hash and records only relief and mineral masks. See [NOTICE.md](NOTICE.md) for the source and changes.
 
 To preview a specific modpack, add `--catalog` and pipe a JSON array to standard input. Each row needs a short mineral `id`, a `host`, the resolved artwork `scope` and a `colors` array of one or two six-digit RGB strings. Optional `name` and `relatives` fields supply a display name and searchable family, group and section IDs. Include all reference pairs from [facets.mjs](src/facets.mjs). The generator checks their colors and selected designs.
 
