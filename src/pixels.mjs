@@ -60,7 +60,9 @@ export function png(file, pixels, width = 16, height = 16) {
     assert(pixels.some(p=>p[3]), 'Empty texture '+file)
     const firstFrame = width===16 ? pixels.slice(0,256) :
       grid((x,y)=>pixels[Math.floor(y*width/16)*width+Math.floor(x*width/16)])
-    sprites.set(file.split('/')[1]+'/'+file.split('textures/block/')[1].slice(0,-4),firstFrame)
+    const match = /^assets\/([a-z0-9_]+)\/textures\/((?:block|item)\/[a-z0-9_./-]+)\.png$/.exec(file)
+    assert(match,'Unexpected texture path '+file)
+    sprites.set(match[1]+':'+match[2],firstFrame)
   }
   write(file, bytes)
 }
@@ -96,9 +98,11 @@ export function tile(colors, pattern) {
   for (const row of rows) assert.equal(row.length, 16, row)
   return [...rows.join('')].map(ch => ch==='.' ? clear : ramp[+ch] ?? assert.fail(ch))
 }
-export function block(namespace) {
+export const block = namespace => sprite(namespace, 'block')
+export const item = namespace => sprite(namespace, 'item')
+function sprite(namespace, kind) {
   return (name, pixels, metadata) => {
-    const file = 'assets/'+namespace+'/textures/block/'+name+'.png'
+    const file = 'assets/'+namespace+'/textures/'+kind+'/'+name+'.png'
     const frames = pixels.length/256
     assert(Number.isInteger(frames) && frames>=1, file)
     assert.equal(Boolean(metadata?.animation), frames>1, 'Frame count for '+file)

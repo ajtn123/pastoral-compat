@@ -15,6 +15,7 @@ import { botany } from './src/botany.mjs'
 import { silence } from './src/silence.mjs'
 import { garden } from './src/garden.mjs'
 import { wildflowers } from './src/wildflowers.mjs'
+import { specimenItems } from './src/specimen-items.mjs'
 
 const minerals=gregtech()
 rubber(block('gtceu'))
@@ -26,6 +27,7 @@ botany()
 silence()
 garden()
 wildflowers()
+specimenItems()
 const logo=icon()
 preview('preview.png',logo,minerals)
 
@@ -38,16 +40,17 @@ if (checking) {
   assert.match(readFileSync('NOTICE.md','utf8'),/CC-BY-NC-SA-4\.0/)
   assert.match(readFileSync('LICENSE','utf8'),/^Attribution-NonCommercial-ShareAlike 4\.0 International/)
 }
-console.log(checking ? 'Verified' : 'Drew',sprites.size,'block sprites, pack icon and preview')
+const items=[...sprites.keys()].filter(id=>id.includes(':item/')).length
+console.log(checking ? 'Verified' : 'Drew',sprites.size-items,'block sprites,',items,'item sprites, pack icon and preview')
 for (const arg of process.argv.slice(2)) {
   if (arg==='--check') continue
   if (arg.endsWith('.png')) preview(arg,logo,minerals)
   else if (arg.endsWith('.html')) {
     const entries=[...sprites.keys()].sort().map(id=>{
-      const path=id.replace('/','/textures/block/')
+      const path=id.replace(':','/textures/')
       const bytes=readFileSync('assets/'+path+'.png')
       const width=bytes.readUInt32BE(16), frames=bytes.readUInt32BE(20)/width
-      assert(Number.isInteger(frames) && /^[a-z0-9_./-]+$/.test(id),id)
+      assert(Number.isInteger(frames),id)
       return {id,width,frames,image:'data:image/png;base64,'+bytes.toString('base64')}
     })
     const template=readFileSync('src/gallery.html','utf8')

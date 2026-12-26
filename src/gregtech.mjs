@@ -37,8 +37,8 @@ function overlay(name, small, glow) {
     })
     put(path+(secondary?'_layer2':''),pixels,useBloom && !secondary ? bloom : undefined)
   }
-  const base=sprites.get('gtceu/'+path)
-  const accent=sprites.get('gtceu/'+path+'_layer2')
+  const base=sprites.get('gtceu:block/'+path)
+  const accent=sprites.get('gtceu:block/'+path+'_layer2')
   assert(base.every((p,i)=>p[3]===(dots[i]?255:0)),path+' incomplete first tint')
   assert(accent.every((p,i)=>p[3]<255 && (!p[3] || p[0]<=30 || dots[i])),path+' detached highlight')
 }
@@ -88,7 +88,7 @@ export function gregtech() {
     // the material and host for a particular block.
     let sample=host
     for (const suffix of ['','_layer2']) {
-      const layer=sprites.get('gtceu/material_sets/'+name+'/ore'+suffix)
+      const layer=sprites.get('gtceu:block/material_sets/'+name+'/ore'+suffix)
       const color=suffix?mix(tint,rgb('fff8de'),.42):tint
       sample=layer.map((p,i)=>{
         const shaded=color.map((v,k)=>k===3?255:Math.round(v*p[k]/255))

@@ -47,6 +47,9 @@
     <nav aria-label="Filters">
       <input id="query" type="search" placeholder="Find a texture" aria-label="Find a texture">
       <select id="mod" aria-label="Mod"><option value="">All mods</option></select>
+      <select id="kind" aria-label="Sprite type">
+        <option value="">All sprites</option><option value="block">Blocks</option><option value="item">Items</option>
+      </select>
       <label><input type="checkbox" id="animated"> Animated</label>
     </nav>
     <nav aria-label="Pages">
@@ -70,11 +73,11 @@
 <script>
   const entries=/*SPRITES*/[]
   const get=id=>document.getElementById(id)
-  const query=get('query'), mod=get('mod'), animated=get('animated'), grid=get('grid')
+  const query=get('query'), mod=get('mod'), kind=get('kind'), animated=get('animated'), grid=get('grid')
   const tile=get('tile'), range=get('range'), detail=get('detail')
   let page=0, selected
   const perPage=48
-  for (const key of new Set(entries.map(x=>x.id.split('/')[0]))) mod.add(new Option(key,key))
+  for (const key of new Set(entries.map(x=>x.id.split(':')[0]))) mod.add(new Option(key,key))
   function image(entry,frame=0) {
     const span=document.createElement('span')
     span.className='sprite'
@@ -92,7 +95,7 @@
   function choose(entry,button) {
     selected=entry
     for (const b of grid.children) b.setAttribute('aria-pressed',String(b===button))
-    get('current').textContent=entry.id.replace('/',':block/')
+    get('current').textContent=entry.id
     range.hidden=entry.frames===1
     range.max=entry.frames-1
     range.value=0
@@ -100,7 +103,8 @@
   }
   function render() {
     const terms=query.value.toLowerCase().trim().split(/\s+/)
-    const filtered=entries.filter(e=>(!mod.value||e.id.startsWith(mod.value+'/'))&&
+    const filtered=entries.filter(e=>(!mod.value||e.id.startsWith(mod.value+':'))&&
+      (!kind.value||e.id.includes(':'+kind.value+'/'))&&
       (!animated.checked||e.frames>1)&&terms.every(t=>e.id.includes(t)))
     const start=page*perPage, slice=filtered.slice(start,start+perPage)
     get('previous').disabled=page===0
@@ -112,14 +116,15 @@
       const button=document.createElement('button'), label=document.createElement('small')
       button.title=entry.id
       button.setAttribute('aria-label',entry.id)
-      label.textContent=entry.id.split('/').pop()
+      const parts=entry.id.split('/')
+      label.textContent=entry.id.includes(':item/minerals/') ? parts.at(-2) : parts.at(-1)
       button.append(image(entry),label)
       button.onclick=()=>choose(entry,button)
       grid.append(button)
     }
     if (slice.length) choose(slice[0],grid.firstChild)
   }
-  for (const field of [query,mod,animated]) field.oninput=()=>{page=0;render()}
+  for (const field of [query,mod,kind,animated]) field.oninput=()=>{page=0;render()}
   get('previous').onclick=()=>{page--;render()}
   get('next').onclick=()=>{page++;render()}
   tile.oninput=range.oninput=inspect

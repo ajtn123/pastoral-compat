@@ -19,6 +19,14 @@ const font={
 export function preview(file,logo,minerals) {
   const rows=[
     ['GREGTECH','ORE TINTS',minerals],
+    ['GEM CUTS','MINERALOGY',[
+      'red_beryl','taaffeite','grandidierite','watermelon_tourmaline','fluorite',
+      'moss_agate','amazonite','amber','desert_rose','moonstone'
+    ].map(id=>sprites.get('gregtech_mineralogy:item/minerals/materials/'+id+'/gem_overlay'))],
+    ['RAW ORES','MINERALOGY',[
+      'chalcopyrite','cassiterite','magnetite','galena','pyrite','wolframite',
+      'phosphorite','schreibersite','watermelon_tourmaline','grandidierite'
+    ].map(id=>sprites.get('gregtech_mineralogy:item/minerals/materials/'+id+'/raw_ore_overlay'))],
     ['STONEWORK','GREGTECH',[
       'marble/stone','marble/bricks','marble/bricks_mossy','red_granite/stone','red_granite/windmill_a',
       'basalt/stone','basalt/polished','black_granite/stone','light_concrete/tiled','asphalt/asphalt'
@@ -69,7 +77,8 @@ export function preview(file,logo,minerals) {
   lettering('MINECRAFT JAVA 26.1.2',118,70,2,teal)
   const count=sprites.size+' TEXTURES'
   lettering(count,w-30-count.length*18,34,3,amber)
-  lettering('10 MODS',w-30-7*12,67,2,teal)
+  const mods=new Set([...sprites.keys()].map(key=>key.split(':')[0])).size+' MODS'
+  lettering(mods,w-30-mods.length*12,67,2,teal)
   rect(32,102,w-64,2,rgb('395056'))
   for (const [i,[title,subtitle,keys]] of rows.entries()) {
     const y=120+94*i
@@ -77,7 +86,7 @@ export function preview(file,logo,minerals) {
     lettering(subtitle,32,y+46,2,teal)
     assert.equal(keys.length,10)
     for (const [col,key] of keys.entries()) {
-      const sprite=typeof key==='string'?sprites.get(key):key
+      const sprite=typeof key==='string'?sprites.get(key.replace('/',':block/')):key
       assert(sprite,'Missing preview texture '+key)
       draw(sprite,184+col*88,y,16,5)
     }
