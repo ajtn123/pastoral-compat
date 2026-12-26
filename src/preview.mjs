@@ -19,14 +19,26 @@ const font={
 export function preview(file,logo,minerals,samples) {
   const gems=['red_beryl','taaffeite','grandidierite','watermelon_tourmaline','fluorite',
     'moss_agate','amazonite','amber','desert_rose','moonstone']
+  const ore=id=>samples.get(id).layouts[0]
   const rows=[
     ['GREGTECH','ORE TINTS',minerals],
-    ['POCKETS','AND VEINS',gems.map(id=>samples.get(id).layouts[0])],
+    ['POCKETS','AND VEINS',gems.map(ore)],
     ['GEM CUTS','MINERALOGY',gems.map(id=>sprites.get('gregtech_mineralogy:item/minerals/materials/'+id+'/gem_overlay'))],
     ['RAW ORES','MINERALOGY',[
       'chalcopyrite','cassiterite','magnetite','galena','pyrite','wolframite',
       'phosphorite','schreibersite','watermelon_tourmaline','grandidierite'
     ].map(id=>sprites.get('gregtech_mineralogy:item/minerals/materials/'+id+'/raw_ore_overlay'))],
+    ['TWO LAYOUTS','MINERALOGY',[
+      'certus_quartz','nether_quartz','quartzite','calcite','zincite'
+    ].flatMap(id=>samples.get(id).layouts)],
+    ['SANDS','AND ORES',[
+      'basaltic_mineral_sand','granitic_mineral_sand','cassiterite_sand','garnet_sand','fullers_earth',
+      'oilsands','bauxite','yellow_limonite','garnierite','neodymium'
+    ].map(ore)],
+    ['LEYLINES','AND SPACE',[
+      'origin_core_crystal','remnant_spirit_stone','soul_jade_crystal','star_blood_crystal',
+      'desh','ostrum','calorite','naquadah','tartarite','cheese'
+    ].map(ore)],
     ['STONEWORK','GREGTECH',[
       'marble/stone','marble/bricks','marble/bricks_mossy','red_granite/stone','red_granite/windmill_a',
       'basalt/stone','basalt/polished','black_granite/stone','light_concrete/tiled','asphalt/asphalt'
@@ -37,7 +49,7 @@ export function preview(file,logo,minerals,samples) {
     ['MOON - MARS','STELLARIS',['moon_stone','moon_desh_ore','moon_titanium_ore','chiseled_moon_stone',
       'lunar_forest/lunar_log','flowers/dustbloom','mars_stone','mars_stone_iron_ore',
       'mars/mars_red_canyon_stone_side','mars/mars_red_stone_tharsite_ore'].map(s=>'stellaris/'+s)],
-    ['FAR ORBITS','AND CORE',['moon_cheese_ore','glacio_copper_ore','enceladus_stone','mercury_iron_ore',
+    ['FAR ORBITS','AND CORE',['saturn_ring_stone','glacio_copper_ore','enceladus_stone','mercury_iron_ore',
       'venus_gold_ore','io_stone','pluto_stone','barnarda_c_leaves'].map(s=>'stellaris_far_orbits/'+s)
       .concat(['gtoceum_core/ender_obsidian','gtoceum_core/star_stone'])],
     ['ARCHWOOD','ARS NOUVEAU',['sourcestone','gilded_sourcestone_mosaic','purple_archwood_log','purple_archwood_leaves',

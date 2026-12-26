@@ -126,6 +126,146 @@ export const facets = {
     [[1,1],[10,2],[6,7],[2,11],[12,11],[7,13]], [[8,2],[1,6],[10,10],[4,11],[3,1],[8,9]]
   ],
 
+  // A tin grain needs both a cold glint and a dark edge against Moon stone.
+  // Keep the metal angular and much smaller than the solid Cassiterite ore.
+  'materials/cassiterite_sand': [
+    ['cassiterite_sand','moon_stone','89847e','3b3b35','fff1d2','c6bcc1'],
+    ['.*+/6eb/.a','+6/cb','*6/5b/a','6d/b','+c/2','.*./+5b/ca','6/1','*5/cb','+e/2a','5b'],
+    [[1,2],[6,1],[11,3],[4,6],[9,7],[5,10],[1,12],[12,11],[9,13],[13,8]],
+    [[8,9],[12,6],[4,11],[6,4],[1,6],[9,1],[6,8],[2,2],[12,12],[1,10]]
+  ],
+  'materials/neodymium': [
+    ['neodymium','netherrack','6c5863','2c1919','f9d7db','c388aa'],
+    ['..*+/.+65/*64b/52a/1','.+/*6/4c/1','..*/.+6/64b/3a','+6/5c','.*+/65b/42','+5/a'],
+    [[1,1],[11,2],[6,7],[2,11],[11,10],[6,2]], [[10,8],[5,10],[1,4],[7,6],[9,1],[2,12]]
+  ],
+  'materials/oilsands': [
+    ['oilsands','titan_stone','e3c78a','161e22','e49643'],
+    ['....*6f/..4feea/6eda..1/ba','..56d/4fec/cb','...45f/.6fedb/edba','6fe/ab','5f/b','*ed/a'],
+    [[1,3],[10,1],[6,9],[1,11],[13,6],[10,13]], [[7,7],[2,11],[1,2],[11,2],[8,12],[2,7]]
+  ],
+
+  // These three meet in the Nether, on Pluto and in the Ancient World.
+  // Split Certus prisms, upright needles and long quartzite seams.
+  'materials/certus_quartz': [
+    ['certus_quartz','pluto_stone','c2d6ff','86bacf','f8ffff','4e72b5'],
+    ['.*../56d*/45e6/3c4d/.+2+','.*./56d/4c+/2','.*.6/56ed/4c4+/2+1','6d/4+','6*/3d/+'],
+    [[1,2],[11,1],[7,8],[2,12],[12,11]], [[9,5],[5,11],[4,1],[13,12],[1,8]]
+  ],
+  'materials/nether_quartz': [
+    ['nether_quartz','netherrack','f8efe3','e6c1bb'],
+    ['.6../.6d/654/5e46/4c3d/2b.1','6/6d/54/3c/1','..6/6.5f/5f4d/4c31/1b','6/5d/31','6f/4c/2'],
+    [[2,1],[11,2],[7,8],[2,11],[13,10]], [[9,5],[5,10],[5,1],[1,7],[13,12]]
+  ],
+  'materials/quartzite': [
+    ['quartzite','pluto_stone','f2f5ed','b8e2b8'],
+    ['....655/.6654d3/54ed21/321','..65/6543/3d1','...6e55/665443/4321','6e5/32','54/21'],
+    [[1,2],[10,1],[7,8],[1,11],[6,13]], [[8,9],[3,11],[6,2],[1,6],[12,6]]
+  ],
+
+  // The Tropical Bauxite Cap contains a rounded ore, layered ochre and
+  // thin, branching green veins. The outlines still differ in poor light.
+  'materials/bauxite': [
+    ['bauxite','stone','cfb853','e6220c','ffe4a0'],
+    ['.65./6*4e/5edc/.cb','.*./65d/.c','.*6./654d/4dcb/.b','65d/4c','6e/3c','5e/2b'],
+    [[1,2],[10,1],[6,7],[12,11],[2,12],[12,6]], [[9,9],[3,10],[8,2],[2,4],[7,12],[13,5]]
+  ],
+  'materials/yellow_limonite': [
+    ['yellow_limonite','stone','f5e315','c06f33','fff4af'],
+    ['.5*66/6fede4/decb2/.b','566/fed4/cb','..66*5/6fede4/dcb21','56/edb','6fe/c1'],
+    [[1,2],[10,1],[6,8],[1,12],[10,13]], [[8,9],[2,11],[6,2],[1,5],[11,6]]
+  ],
+  'materials/garnierite': [
+    ['garnierite','stone','32c880','344028','b3f6b4'],
+    ['....6/.6.*5/.54d/6eb54/2...5','..*/.65/5e/2','...6.5/..*54d/.65d/5d..4/b','6d/2','*.6/54d/2'],
+    [[1,1],[11,2],[6,8],[2,12],[12,11]], [[9,8],[4,11],[3,2],[11,3],[1,8]]
+  ],
+
+  // Anima Leylines. GT renders all four as emissive, so the distinction
+  // between a core, a broken arc, a blade and a star is in the cutout.
+  'materials/origin_core_crystal': [
+    ['origin_core_crystal','living_rock','f2e8c6',null,'efa64b','904423'],
+    ['.566./6**54/6*+*3/54**2/.32+','.65./6**3/5*+2/.31','.6/5*3/.+','65/3+','6*/+'],
+    [[2,2],[9,9],[11,1],[2,12],[13,6]], [[9,2],[2,9],[10,11],[2,3],[7,8]]
+  ],
+  'materials/remnant_spirit_stone': [
+    ['remnant_spirit_stone','deepslate','4f4f4f',null,'f1e9e4','a39fb5'],
+    ['..*++/.*6531/+53.1/64/5+..3/.+32','.+*6/+51.3/62/3+1','..*+/.+53/64.1/32','+6/42','*5/31'],
+    [[1,1],[10,2],[7,9],[2,12],[13,10]], [[9,8],[3,10],[7,2],[1,4],[13,3]]
+  ],
+  'materials/soul_jade_crystal': [
+    ['soul_jade_crystal','living_rock','b19cd9',null,'f7dbfd','513580'],
+    ['....*/..*65/.6543/643+/53+/2','..*/.652/54+/31','...6/.*52/643/42+/2','6*/43/+','65/3+'],
+    [[1,2],[11,1],[7,8],[12,11],[2,12]], [[9,7],[5,11],[3,1],[11,2],[2,10]]
+  ],
+  'materials/star_blood_crystal': [
+    ['star_blood_crystal','living_rock','7b68ee',null,'ffebff','d594fa'],
+    ['...+/...6.5/..*64/.65*543/..+52/.3.2/...1','..*/.66/5*+43/.42/..1','.+/6*5/.31','*5/3','+4/2'],
+    [[1,1],[9,9],[11,2],[2,12],[8,7]], [[8,1],[2,9],[11,11],[2,3],[7,12]]
+  ],
+
+  // The Cheese Stratum uses Mineralogy's Moon stone prefix. Pale sloping
+  // edges and scattered amber holes leave most of the lunar rock visible.
+  'materials/cheese': [
+    ['cheese','moon_stone','ffc345',null,'fff1a2','9d491e'],
+    ['...*6/..*65/.*6+5/*6554/54+32','..*./.*65/56+4/.43','..*6/.*65/65+3/42','*5/42','6/3'],
+    [[1,2],[11,1],[8,9],[2,11],[7,5]], [[9,8],[1,9],[5,1],[12,3],[6,13]]
+  ],
+
+  // Separate the planetary metals by the way they break. Coppery scales
+  // for Desh, overlapping rose plates for Ostrum and a hot red fracture.
+  'materials/desh': [
+    ['desh','venus_stone','f2a057',null,'fff0cc','632c23'],
+    ['..*65/.*65+/54++/++*64/.43+','.*65/543+/++','.*6/65+/43+/+62/.3+','*65/43+','65/3+'],
+    [[1,2],[10,2],[6,9],[12,10],[7,6]], [[9,6],[2,10],[5,1],[10,13],[1,6]]
+  ],
+  'materials/ostrum': [
+    ['ostrum','ceres_stone','e5939b',null,'ffdae0','753952'],
+    ['..*665/.5432+/.*665/5432+/21+','..*65/654+/32+','..*6/.53+/*65/43+','*65/32+','54+'],
+    [[1,2],[10,1],[7,8],[1,11],[11,13]], [[8,8],[2,10],[3,1],[11,3],[2,7]]
+  ],
+  'materials/calorite': [
+    ['calorite','mercury_stone','e65757',null,'ffb157','8c2223'],
+    ['6..5/.54*2/..6*+/.*42/4653+/23..2','6*./.65/.3+4/..21','...6/.*54/54+/.65/..2','*5/3+','65+/2'],
+    [[1,2],[10,1],[8,9],[2,12],[12,6]], [[9,7],[4,11],[4,2],[1,6],[12,2]]
+  ],
+  'materials/naquadah': [
+    ['naquadah','endstone','323232','1e251b','a0bd90','51805b'],
+    ['.*++./+654b/+42bd/53cd+/.da+','*+6/+43/2b+','.*+/+65a/54cd/bc+','+6/4d','*5/d'],
+    [[2,2],[11,1],[8,9],[2,12],[13,7]], [[7,3],[2,9],[5,11],[12,11],[1,3]]
+  ],
+  'materials/tartarite': [
+    ['tartarite','stone','d36232',null,'ffe288','fbaf3e'],
+    ['....*/.*.+6/.65*4/6+54/542/31','..*/.+5/54/31','...*/.*+6/+65/543/2','*6/53/2','+5/31'],
+    [[1,1],[11,2],[7,9],[12,11],[2,11]], [[9,7],[5,10],[3,2],[12,2],[1,9]]
+  ],
+
+  // The two bed sands and three bands in Heavy Mineral Sands used to
+  // share the same speckling. Tin is above, alongside the lunar ores.
+  'materials/basaltic_mineral_sand': [
+    ['basaltic_mineral_sand','stone','5c5c5c','283228','9ca7ac'],
+    ['6d3/b1','.*6/5da/1','6b/2','6/3d','*64/3c','5d/21','6a','6/4b','5f3/2a','4b'],
+    [[1,3],[9,1],[6,5],[3,7],[11,8],[6,11],[1,13],[12,12],[7,8],[4,1]],
+    [[10,11],[2,10],[3,4],[8,1],[1,7],[11,5],[6,13],[13,2],[6,7],[9,9]]
+  ],
+  'materials/granitic_mineral_sand': [
+    ['granitic_mineral_sand','stone','d69077','71352c','fff0d7','f9b7a1'],
+    ['*+./6fd/.c','+6/3e','.*6/64b','*f/6c','+4/52','*6d/.4b','+6/4d','6c','6e/3','*6/b'],
+    [[1,1],[7,3],[10,2],[3,6],[8,8],[12,10],[5,12],[1,10],[10,13],[13,6]],
+    [[9,5],[1,7],[5,1],[7,10],[12,3],[2,12],[5,6],[10,1],[12,12],[1,3]]
+  ],
+  'materials/garnet_sand': [
+    ['garnet_sand','stone','cc4c25','510b04','ffab79'],
+    ['.*/6fd/.a','65/3d','.*./654/.e','.6/5d','6e/3b','.*./6ed/.b','64/c','.*6/5db','6/3'],
+    [[2,1],[7,2],[11,3],[1,7],[5,6],[8,9],[12,11],[2,12],[13,7]],
+    [[4,4],[9,13],[2,10],[10,1],[8,6],[12,8],[1,3],[6,10],[5,1]]
+  ],
+  'materials/fullers_earth': [
+    ['fullers_earth','stone','f3efbb','b8d066','ffe8ac','8e6b47'],
+    ['.6654/5efed+/3cb+','..65/65ed+/4c2','6*65/4ed+','..66/654c/ed+','54d/+2'],
+    [[1,2],[10,1],[6,7],[2,11],[11,12]], [[8,9],[3,5],[10,3],[4,11],[2,1]]
+  ],
+
   // The dark matrices in the Otherside and Nether need reflected edges.
   // Leave the usual chalcedony and pyroxene art on their lighter hosts.
   'materials/onyx/hosts/echo_slade': [
@@ -296,7 +436,7 @@ export const facets = {
     [[2,2],[10,1],[7,7],[12,11],[1,11],[8,13]], [[9,8],[2,2],[1,7],[12,3],[4,12],[7,4]]
   ],
   'sections/island_silicates': [
-    ['blue_topaz','mercury_stone','dbfeff','a0c4d7','e0d7b9'],
+    ['blue_topaz','netherrack','dbfeff','a0c4d7','e0d7b9'],
     ['.*5/654/53d/42c/.1','..*/.54/432/11','65/43c/21','6d/42','*4/21'],
     [[1,1],[10,2],[6,8],[12,11],[1,12]], [[10,8],[3,9],[3,3],[9,2],[7,12]]
   ],

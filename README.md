@@ -1,6 +1,6 @@
 # Pastoral Compat
 
-Modded landscapes and mineral specimens for **Minecraft Java 26.1.2**. This independent companion to [Pastoral](https://modrinth.com/resourcepack/pastoral) includes 1,259 block textures, 32 item icons and 56 animations across eleven mods.
+Modded landscapes and mineral specimens for **Minecraft Java 26.1.2**. This independent companion to [Pastoral](https://modrinth.com/resourcepack/pastoral) includes 1,375 block textures, 32 item icons and 56 animations across eleven mods.
 
 ![Pastoral Compat ore, stone, crystal, plant and crop samples](preview.png)
 
@@ -17,7 +17,7 @@ The textures are ready to use. No generator, shader or extra mod is required. On
 | Mod | Textures | Included |
 | --- | ---: | --- |
 | GregTech Modern | 179 | Two-layer ore masks, emissive and small deposits, surface indicators, stonework, concrete, asphalt and rubber trees |
-| GregTech Mineralogy | 284 | 252 ore layers, fourteen raw pieces, twelve gems and six premium cuts for Red Beryl, Taaffeite and Grandidierite |
+| GregTech Mineralogy | 400 | 368 ore layers, fourteen raw pieces, twelve gems and six premium cuts for Red Beryl, Taaffeite and Grandidierite |
 | Applied Energistics 2 | 33 | Sky stone, Certus quartz, buds, clusters, four budding damage stages and connected stonework |
 | Stellaris | 114 | Moon and Mars, minerals, lunar plants and vines, ice, space farm states and development-build texture names |
 | Stellaris Far Orbits | 33 | Planetary terrain and ores, Barnarda C trees and lunar cheese |
@@ -34,9 +34,11 @@ Most sprites use 16×16 pixels per frame. Eight archfruit pods and four space fa
 
 ## Mineralogy
 
-With [GregTech Mineralogy](https://github.com/ajtn123/GregTech-Mineralogy)'s resource pack support, 60 designs each have two layouts. The position of a block determines its layout. The matching inventory block shows the first layout. GT supplies the rock and both material colors at runtime.
+With [GregTech Mineralogy](https://github.com/ajtn123/GregTech-Mineralogy)'s resource pack support, 83 designs each have two layouts. The position of a block determines its layout. The matching inventory block shows the first layout. GT supplies the rock and both material colors at runtime.
 
-The [facet drawings](src/facets.mjs) cover 18 sections, six families, nine groups and 22 individual minerals. Five more designs give dark minerals brighter edges on Echo Slade, Blackstone and Deepslate. These reflections do not emit light. The Blacklight still controls fluorescence. Materials without a match use the existing shared GT patterns.
+The [facet drawings](src/facets.mjs) cover 18 sections, six families, nine groups and 45 individual materials. Five more designs give dark minerals brighter edges on Echo Slade, Blackstone and Deepslate. Materials without a match use the existing shared GT patterns.
+
+In mixed deposits, look for paired Certus Quartz prisms, upright Nether Quartz needles and broad Quartzite seams. The five sands and clays in Heavy Mineral Sands have different grain sizes. The four Anima Leyline minerals keep their original glow. Painted highlights on ordinary ores do not emit light, and the Blacklight still controls fluorescence.
 
 The [inventory artwork](src/specimen-items.mjs) uses painted overlays for selected forms. Raw minerals have fractured edges and clusters. The three pocket gems have separate regular, flawless and exquisite cuts, with a moving reflection on the exquisite grade. Other items and processing stages keep their normal icons.
 
@@ -48,11 +50,11 @@ Edit the palettes and pixel grids in [src](src). Run these commands from the pac
 | --- | --- |
 | `node draw.mjs` | Regenerate all assets, the pack icon and the sample sheet. |
 | `node draw.mjs --check` | Verify the tracked artwork, model data, animation schedules, metadata and pack format without writing files. |
-| `node draw.mjs --check ../gallery.html` | Make a self-contained offline gallery with one example for each of the 60 mineral designs and a browser for all textures. |
+| `node draw.mjs --check ../gallery.html` | Make a self-contained offline gallery with one example per design and a browser for all textures. |
 
 In **Minerals**, compare the bare rock, both ore layouts and the available item art. Select **Actual size** to check the silhouettes at 16×16 or click a sample to enlarge it. Drag the frame slider on an exquisite gem to inspect the reflection. **All textures** shows the individual layers and can tile any frame.
 
-To preview a specific modpack, add `--catalog` and pipe a JSON array to standard input. Each row needs a short mineral `id`, a `host`, the resolved artwork `scope` and a `colors` array of one or two six-digit RGB strings. Optional `name` and `relatives` fields supply a display name and searchable family, group and section IDs. Include the 60 reference pairs from [facets.mjs](src/facets.mjs). The generator checks their colors and selected designs.
+To preview a specific modpack, add `--catalog` and pipe a JSON array to standard input. Each row needs a short mineral `id`, a `host`, the resolved artwork `scope` and a `colors` array of one or two six-digit RGB strings. Optional `name` and `relatives` fields supply a display name and searchable family, group and section IDs. Include all reference pairs from [facets.mjs](src/facets.mjs). The generator checks their colors and selected designs.
 
 ## License
 
