@@ -11,6 +11,8 @@ The full terms are in [LICENSE](LICENSE).
 FLower_Basket0721, also licensed under CC BY-NC-SA 4.0.
 
 This independent companion pack redraws modded landscapes and minerals to
-match Pastoral. It references the active resource pack for vanilla terrain.
+match Pastoral. Its mineral previews use original stone patterns with colors
+sampled from Pastoral Beta 1.6.4 by FLower_Basket0721. In game, the active
+resource pack supplies the vanilla terrain.
 Install Pastoral separately. No original game or third-party texture files
 are bundled.

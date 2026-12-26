@@ -16,6 +16,7 @@ import { silence } from './src/silence.mjs'
 import { garden } from './src/garden.mjs'
 import { wildflowers } from './src/wildflowers.mjs'
 import { specimenItems } from './src/specimen-items.mjs'
+import { deposits } from './src/mineralogy.mjs'
 
 const minerals=gregtech()
 rubber(block('gtceu'))
@@ -28,8 +29,9 @@ silence()
 garden()
 wildflowers()
 specimenItems()
+const samples=deposits()
 const logo=icon()
-preview('preview.png',logo,minerals)
+preview('preview.png',logo,minerals,samples)
 
 if (checking) {
   const disk = readdirSync('assets',{recursive:true,withFileTypes:true})
@@ -44,7 +46,7 @@ const items=[...sprites.keys()].filter(id=>id.includes(':item/')).length
 console.log(checking ? 'Verified' : 'Drew',sprites.size-items,'block sprites,',items,'item sprites, pack icon and preview')
 for (const arg of process.argv.slice(2)) {
   if (arg==='--check') continue
-  if (arg.endsWith('.png')) preview(arg,logo,minerals)
+  if (arg.endsWith('.png')) preview(arg,logo,minerals,samples)
   else if (arg.endsWith('.html')) {
     const entries=[...sprites.keys()].sort().map(id=>{
       const path=id.replace(':','/textures/')

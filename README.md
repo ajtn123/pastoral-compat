@@ -1,6 +1,6 @@
 # Pastoral Compat
 
-Modded landscapes and mineral specimens for **Minecraft Java 26.1.2**. This independent companion to [Pastoral](https://modrinth.com/resourcepack/pastoral) includes 1,007 block textures, 32 item icons and 56 animations across eleven mods.
+Modded landscapes and mineral specimens for **Minecraft Java 26.1.2**. This independent companion to [Pastoral](https://modrinth.com/resourcepack/pastoral) includes 1,259 block textures, 32 item icons and 56 animations across eleven mods.
 
 ![Pastoral Compat ore, stone, crystal, plant and crop samples](preview.png)
 
@@ -17,7 +17,7 @@ The textures are ready to use. No generator, shader or extra mod is required. On
 | Mod | Textures | Included |
 | --- | ---: | --- |
 | GregTech Modern | 179 | Two-layer ore masks, emissive and small deposits, surface indicators, stonework, concrete, asphalt and rubber trees |
-| GregTech Mineralogy | 32 | Fourteen raw pieces, twelve gems and six premium cuts for Red Beryl, Taaffeite and Grandidierite |
+| GregTech Mineralogy | 284 | 252 ore layers, fourteen raw pieces, twelve gems and six premium cuts for Red Beryl, Taaffeite and Grandidierite |
 | Applied Energistics 2 | 33 | Sky stone, Certus quartz, buds, clusters, four budding damage stages and connected stonework |
 | Stellaris | 114 | Moon and Mars, minerals, lunar plants and vines, ice, space farm states and development-build texture names |
 | Stellaris Far Orbits | 33 | Planetary terrain and ores, Barnarda C trees and lunar cheese |
@@ -32,7 +32,13 @@ GregTech supplies the host block and both mineral tints at runtime. The first pr
 
 Most sprites use 16×16 pixels per frame. Eight archfruit pods and four space farm sheets retain larger grids to fit their models. The archive includes alternate names and dormant layers, so the number of visible textures depends on mod versions and settings.
 
-The [inventory artwork](src/specimen-items.mjs) uses painted overlays for selected forms. Raw minerals have fractured edges and clusters. The pocket gems have three cuts, with a moving reflection on the exquisite grade. Other materials and processing stages retain their normal icons.
+## Mineralogy
+
+With [GregTech Mineralogy](https://github.com/ajtn123/GregTech-Mineralogy)'s resource pack support, 60 designs each have two layouts. The position of a block determines its layout. The matching inventory block shows the first layout. GT supplies the rock and both material colors at runtime.
+
+The [facet drawings](src/facets.mjs) cover 18 sections, six families, nine groups and 22 individual minerals. Five more designs give dark minerals brighter edges on Echo Slade, Blackstone and Deepslate. These reflections do not emit light. The Blacklight still controls fluorescence. Materials without a match use the existing shared GT patterns.
+
+The [inventory artwork](src/specimen-items.mjs) uses painted overlays for selected forms. Raw minerals have fractured edges and clusters. The three pocket gems have separate regular, flawless and exquisite cuts, with a moving reflection on the exquisite grade. Other items and processing stages keep their normal icons.
 
 ## Drawing and checking the pack
 

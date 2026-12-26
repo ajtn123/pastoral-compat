@@ -16,13 +16,13 @@ const font={
   8:[54,73,73,73,54], 9:[38,73,73,73,62], '.':[0,0,64,0,0], ' ':[], '-':[8,8,8,8,8]
 }
 
-export function preview(file,logo,minerals) {
+export function preview(file,logo,minerals,samples) {
+  const gems=['red_beryl','taaffeite','grandidierite','watermelon_tourmaline','fluorite',
+    'moss_agate','amazonite','amber','desert_rose','moonstone']
   const rows=[
     ['GREGTECH','ORE TINTS',minerals],
-    ['GEM CUTS','MINERALOGY',[
-      'red_beryl','taaffeite','grandidierite','watermelon_tourmaline','fluorite',
-      'moss_agate','amazonite','amber','desert_rose','moonstone'
-    ].map(id=>sprites.get('gregtech_mineralogy:item/minerals/materials/'+id+'/gem_overlay'))],
+    ['POCKETS','AND VEINS',gems.map(id=>samples.get(id).layouts[0])],
+    ['GEM CUTS','MINERALOGY',gems.map(id=>sprites.get('gregtech_mineralogy:item/minerals/materials/'+id+'/gem_overlay'))],
     ['RAW ORES','MINERALOGY',[
       'chalcopyrite','cassiterite','magnetite','galena','pyrite','wolframite',
       'phosphorite','schreibersite','watermelon_tourmaline','grandidierite'
