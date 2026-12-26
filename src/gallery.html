@@ -6,9 +6,12 @@
 <title>Pastoral Compat · Texture gallery</title>
 <style>
   * {box-sizing:border-box}
+  [hidden] {display:none!important}
   body {margin:0 auto;padding:1.5rem;max-width:1400px;background:#18252a;color:#faead1;
     font:16px/1.45 system-ui,sans-serif;color-scheme:dark}
-  h1 {font-size:1.7rem;margin:0 0 .2rem}
+  h1 {font-size:1.7rem;margin:0}
+  header {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:1rem}
+  header nav {margin:0}
   p {margin:0;color:#b7d1c3}
   main {display:grid;gap:2rem;grid-template-columns:minmax(0,1fr) min(34%,384px);align-items:start;margin:1.5rem 0}
   nav {display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin-bottom:1rem}
@@ -29,7 +32,27 @@
   #detail.tiled {grid-template-columns:repeat(3,1fr)}
   #current {font:15px/1.4 monospace;overflow-wrap:anywhere;color:#f2bc75;display:block;margin:.8rem 0}
   #range {width:100%;padding:0;margin:.7rem 0;accent-color:#f2bc75}
-  #count {margin-right:auto}
+  #count,#matches {margin-right:auto}
+  #guide nav:first-of-type {margin-top:1rem}
+  #guide nav label {display:flex;align-items:center;gap:.3rem}
+  #samples {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,550px),1fr));gap:1rem;margin-bottom:1.6rem}
+  #samples article {min-width:0;border:1px solid #354b4d;border-radius:8px;background:#1e3034;padding:1rem}
+  #samples h2 {display:flex;align-items:baseline;flex-wrap:wrap;gap:.1rem .65rem;margin:0;font-size:1.1rem}
+  #samples h2 small {color:#ebba73;font-size:.9rem;font-weight:normal}
+  #samples p {font-size:.85rem;margin:.15rem 0 .9rem;overflow-wrap:anywhere}
+  .strip {display:flex;flex-wrap:wrap;gap:12px 20px}
+  .strip div {display:flex;flex-wrap:wrap;gap:8px}
+  .strip button {background:transparent;border:none;border-radius:2px;padding:0;font-size:.78rem}
+  .strip button:hover {color:#ebba73}
+  .strip .sprite {background-color:#2b4044;width:64px;margin:0 auto .3rem}
+  #samples.compact .sprite {width:16px}
+  #samples.compact button {min-width:48px}
+  dialog {width:min(92vw,420px);background:#1e3034;color:inherit;border:1px solid #49605e;border-radius:10px}
+  dialog::backdrop {background:#101b1fcd}
+  dialog header {margin-bottom:.5rem}
+  dialog h2 {font-size:1rem;margin:0}
+  dialog .sprite {background-color:#2b4044;width:min(100%,320px,55vh);margin:.6rem auto}
+  dialog input {width:100%;padding:0;accent-color:#f2bc75}
   footer {font-size:.87rem;color:#b7d1c3}
   a {color:inherit}
   @media(max-width:780px) {
@@ -38,12 +61,41 @@
     aside {grid-row:1;position:static}
     #detail {width:min(100%,240px)}
     #grid {grid-template-columns:repeat(auto-fill,minmax(68px,1fr))}
+    #samples article {padding:.75rem}
+    .strip .sprite {width:48px}
+    input[type=search] {width:100%}
+    select {max-width:100%}
   }
 </style>
-<h1>Pastoral Compat</h1>
-<p>Browse the original sprites. GregTech applies material colors and host rock in game.</p>
-<main>
+<header>
+  <h1>Pastoral Compat</h1>
+  <nav aria-label="Gallery">
+    <button id="minerals" aria-controls="guide" aria-pressed="true">Minerals</button>
+    <button id="textures" aria-controls="browser" aria-pressed="false">All textures</button>
+  </nav>
+</header>
+<section id="guide" aria-label="Minerals">
+  <p>Compare two ore layouts with the host rock and custom item icons. Vanilla rocks are illustrative. Select any sample to enlarge it.</p>
+  <nav aria-label="Mineral filters">
+    <input id="find" type="search" placeholder="Find a mineral, family or group" aria-label="Find a mineral, family or group">
+    <select id="host" aria-label="Host rock"><option value="">All host rocks</option></select>
+    <label><input type="checkbox" id="icons"> With item art</label>
+    <label><input type="checkbox" id="native"> Actual size</label>
+  </nav>
+  <nav aria-label="Mineral pages">
+    <span id="matches" role="status"></span>
+    <button id="back">Previous</button><button id="forward">Next</button>
+  </nav>
+  <div id="samples"></div>
+  <dialog id="enlargement" aria-labelledby="caption">
+    <header><h2 id="caption"></h2><form method="dialog"><button>Close</button></form></header>
+    <div id="large"></div>
+    <input id="glint" type="range" aria-label="Reflection frame" min="0" value="0">
+  </dialog>
+</section>
+<main id="browser" hidden>
   <section>
+    <p>Original texture files. GregTech supplies the ore colors and host rock in game.</p>
     <nav aria-label="Filters">
       <input id="query" type="search" placeholder="Find a texture" aria-label="Find a texture">
       <select id="mod" aria-label="Mod"><option value="">All mods</option></select>
@@ -71,11 +123,11 @@
   Companion to <a href="https://modrinth.com/resourcepack/pastoral">Pastoral by FLower_Basket0721</a>
 </footer>
 <script>
-  const entries=/*SPRITES*/[]
+  const {entries,rows,rocks}=/*CATALOG*/{}
   const get=id=>document.getElementById(id)
   const query=get('query'), mod=get('mod'), kind=get('kind'), animated=get('animated'), grid=get('grid')
   const tile=get('tile'), range=get('range'), detail=get('detail')
-  let page=0, selected
+  let page=0, selected, mineralPage=0
   const perPage=48
   for (const key of new Set(entries.map(x=>x.id.split(':')[0]))) mod.add(new Option(key,key))
   function image(entry,frame=0) {
@@ -85,6 +137,83 @@
     span.style.backgroundPositionY=100*frame/Math.max(1,entry.frames-1)+'%'
     return span
   }
+  const byId=new Map(entries.map(entry=>[entry.id,entry]))
+  const pretty=id=>id.replaceAll('_',' ').replace(/\b[a-z]/g,c=>c.toUpperCase())
+  const host=get('host'),find=get('find'),icons=get('icons'),samples=get('samples')
+  const formNames={raw_ore:'Raw',gem:'Gem',gem_flawless:'Flawless',gem_exquisite:'Exquisite'}
+  for (const key of Object.keys(rocks).sort()) host.add(new Option(pretty(key),key))
+  for (const row of rows) {
+    const folder='gregtech_mineralogy:item/minerals/materials/'+row.id+'/'
+    row.items=Object.entries(formNames).map(([form,label])=>[label,byId.get(folder+form+'_overlay')])
+      .filter(([,entry])=>entry)
+    row.name=row.name||pretty(row.id)
+    row.search=[row.id,row.name,row.host,row.scope,...(row.relatives||[])].join(' ').replaceAll('_',' ').toLowerCase()
+  }
+  function enlarge(caption,entry) {
+    const frame=get('glint')
+    get('caption').textContent=caption
+    frame.hidden=entry.frames===1
+    frame.max=entry.frames-1
+    frame.value=0
+    frame.oninput=()=>get('large').replaceChildren(image(entry,+frame.value))
+    frame.oninput()
+    get('enlargement').showModal()
+  }
+  function strip(row) {
+    const card=document.createElement('article'), title=document.createElement('h2')
+    const stone=document.createElement('small'), category=document.createElement('p')
+    const names={families:'Family',groups:'Group',sections:'Section',materials:'Individual design'}
+    const [type,key]=row.scope.split('/')
+    title.textContent=row.name
+    stone.textContent=pretty(row.host)
+    title.append(stone)
+    category.textContent=names[type]+(type==='materials'?'':' · '+pretty(key))+
+      (row.scope.includes('/hosts/')?' · Host variant':'')
+    const band=document.createElement('div')
+    band.className='strip'
+    const still=image=>({image,frames:1})
+    const blocks=[['Host',still(rocks[row.host])],['First',still(row.views[0])],['Second',still(row.views[1])]]
+    for (const group of [blocks,row.items]) {
+      if (!group.length) continue
+      const figures=document.createElement('div')
+      for (const [label,entry] of group) {
+        const button=document.createElement('button')
+        const caption=row.name+' · '+pretty(row.host)+' · '+label
+        button.setAttribute('aria-label',caption)
+        button.append(image(entry),label)
+        button.onclick=()=>enlarge(caption,entry)
+        figures.append(button)
+      }
+      band.append(figures)
+    }
+    card.append(title,category,band)
+    return card
+  }
+  function minerals() {
+    const terms=find.value.toLowerCase().replaceAll('_',' ').trim().split(/\s+/)
+    const filtered=rows.filter(r=>(!host.value||r.host===host.value)&&(!icons.checked||r.items.length)&&
+      terms.every(t=>r.search.includes(t)))
+    const start=12*mineralPage,slice=filtered.slice(start,start+12)
+    get('back').disabled=mineralPage===0
+    get('forward').disabled=start+12>=filtered.length
+    const total=new Set(filtered.map(r=>r.id)).size
+    get('matches').textContent=slice.length?(start+1)+'–'+(start+slice.length)+' of '+filtered.length+
+      (filtered.length===1?' ore block':' ore blocks')+' · '+total+(total===1?' mineral':' minerals'):'No matching minerals'
+    samples.replaceChildren(...slice.map(strip))
+  }
+  for (const field of [find,host,icons]) field.oninput=()=>{mineralPage=0;minerals()}
+  get('native').oninput=()=>samples.classList.toggle('compact',get('native').checked)
+  get('back').onclick=()=>{mineralPage--;minerals()}
+  get('forward').onclick=()=>{mineralPage++;minerals()}
+  function showGuide(active) {
+    get('guide').hidden=!active
+    get('browser').hidden=active
+    get('minerals').setAttribute('aria-pressed',String(active))
+    get('textures').setAttribute('aria-pressed',String(!active))
+  }
+  get('minerals').onclick=()=>showGuide(true)
+  get('textures').onclick=()=>showGuide(false)
+  minerals()
   function inspect() {
     if (!selected) return
     detail.classList.toggle('tiled',tile.checked)

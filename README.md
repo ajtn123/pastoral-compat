@@ -48,7 +48,11 @@ Edit the palettes and pixel grids in [src](src). Run these commands from the pac
 | --- | --- |
 | `node draw.mjs` | Regenerate all assets, the pack icon and the sample sheet. |
 | `node draw.mjs --check` | Verify the tracked artwork, model data, animation schedules, metadata and pack format without writing files. |
-| `node draw.mjs --check ../gallery.html` | Make a self-contained offline gallery with search, frame selection and a tiling view. |
+| `node draw.mjs --check ../gallery.html` | Make a self-contained offline gallery with one example for each of the 60 mineral designs and a browser for all textures. |
+
+In **Minerals**, compare the bare rock, both ore layouts and the available item art. Select **Actual size** to check the silhouettes at 16×16 or click a sample to enlarge it. Drag the frame slider on an exquisite gem to inspect the reflection. **All textures** shows the individual layers and can tile any frame.
+
+To preview a specific modpack, add `--catalog` and pipe a JSON array to standard input. Each row needs a short mineral `id`, a `host`, the resolved artwork `scope` and a `colors` array of one or two six-digit RGB strings. Optional `name` and `relatives` fields supply a display name and searchable family, group and section IDs. Include the 60 reference pairs from [facets.mjs](src/facets.mjs). The generator checks their colors and selected designs.
 
 ## License
 

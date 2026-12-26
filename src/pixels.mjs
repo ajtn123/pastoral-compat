@@ -44,18 +44,21 @@ export function write(file, bytes) {
   }
 }
 
-export function png(file, pixels, width = 16, height = 16) {
+export function pngBytes(pixels,width=16,height=16,file='preview') {
   assert.equal(pixels.length, width * height, file)
   const raw = Buffer.alloc(height * (1 + width * 4))
   pixels.forEach((p, i) => {
     assert(p?.length === 4 && p.every(n => Number.isInteger(n) && n >= 0 && n <= 255), file+' pixel '+i)
     raw.set(p, i * 4 + 1 + Math.floor(i / width))
   })
-  const bytes = Buffer.concat([
+  return Buffer.concat([
     Buffer.from('89504e470d0a1a0a', 'hex'),
     chunk('IHDR', Buffer.concat([u32(width), u32(height), Buffer.from([8,6,0,0,0])])),
     chunk('IDAT', deflateSync(raw)), chunk('IEND', Buffer.alloc(0))
   ])
+}
+export function png(file, pixels, width = 16, height = 16) {
+  const bytes=pngBytes(pixels,width,height,file)
   if (file.startsWith('assets/')) {
     assert(pixels.some(p=>p[3]), 'Empty texture '+file)
     const firstFrame = width===16 ? pixels.slice(0,256) :

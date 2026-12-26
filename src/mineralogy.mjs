@@ -74,17 +74,23 @@ function sample({primary,secondary,paint},rock,base,rim) {
   })
 }
 
+export function illustrate(masks,host,colors) {
+  const rock=sampleHost(host)
+  assert(rock,'Missing sample rock '+host)
+  const [base,second=base]=colors.map(rgb)
+  return {rock,layouts:masks.map(layers=>sample(layers,rock,base,second))}
+}
+
 export function deposits() {
   const silhouettes=new Set()
   const samples=new Map()
   for (const [scope,[example,shapes,...positions]] of Object.entries(facets)) {
     const [id,host,color,second,...accents]=example
-    const rock=sampleHost(host)
     if (scope.includes('/hosts/')) assert(scope.endsWith('/hosts/'+host),scope)
-    assert(rock && !samples.has(id),scope+' invalid sample '+id+'/'+host)
+    assert(!samples.has(id),scope+' duplicate sample '+id)
     assert.equal(positions.length,2,scope)
     let first
-    const layouts=positions.map((points,n)=>{
+    const masks=positions.map((points,n)=>{
       const path='minerals/'+scope+(n?'/ore_2':'/ore')
       const face=place(path,shapes,points)
       const occupied=face.map(c=>c!=='.')
@@ -97,10 +103,10 @@ export function deposits() {
         const moved=occupied.filter((v,i)=>v && !first[i]).length
         assert(moved>=area/2,path+' repeats too much of its first layout')
       } else first=occupied
-      const masks=layers(path,face,accents)
-      return sample(masks,rock,rgb(color),rgb(second||color))
+      return layers(path,face,accents)
     })
-    samples.set(id,{id,host,scope,rock,layouts})
+    const colors=second?[color,second]:[color]
+    samples.set(id,{id,host,scope,colors,masks,...illustrate(masks,host,colors)})
   }
   return samples
 }

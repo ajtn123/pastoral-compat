@@ -17,6 +17,7 @@ import { garden } from './src/garden.mjs'
 import { wildflowers } from './src/wildflowers.mjs'
 import { specimenItems } from './src/specimen-items.mjs'
 import { deposits } from './src/mineralogy.mjs'
+import { gallery } from './src/gallery.mjs'
 
 const minerals=gregtech()
 rubber(block('gtceu'))
@@ -44,18 +45,11 @@ if (checking) {
 }
 const items=[...sprites.keys()].filter(id=>id.includes(':item/')).length
 console.log(checking ? 'Verified' : 'Drew',sprites.size-items,'block sprites,',items,'item sprites, pack icon and preview')
-for (const arg of process.argv.slice(2)) {
-  if (arg==='--check') continue
+const args=process.argv.slice(2)
+const catalog=args.includes('--catalog')?JSON.parse(readFileSync(0,'utf8')):null
+for (const arg of args) {
+  if (arg==='--check' || arg==='--catalog') continue
   if (arg.endsWith('.png')) preview(arg,logo,minerals,samples)
-  else if (arg.endsWith('.html')) {
-    const entries=[...sprites.keys()].sort().map(id=>{
-      const path=id.replace(':','/textures/')
-      const bytes=readFileSync('assets/'+path+'.png')
-      const width=bytes.readUInt32BE(16), frames=bytes.readUInt32BE(20)/width
-      assert(Number.isInteger(frames),id)
-      return {id,width,frames,image:'data:image/png;base64,'+bytes.toString('base64')}
-    })
-    const template=readFileSync('src/gallery.html','utf8')
-    write(arg,template.replace('/*SPRITES*/[]',JSON.stringify(entries)))
-  } else throw new Error('Expected --check or an output path ending in .png or .html')
+  else if (arg.endsWith('.html')) write(arg,gallery(samples,catalog))
+  else throw new Error('Expected --check, --catalog or an output path ending in .png or .html')
 }
