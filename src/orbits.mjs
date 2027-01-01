@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: CC-BY-NC-SA-4.0
 import {block, palette, stamp} from './pixels.mjs'
 import {crater, ore, panel, ramp, stone} from './stone.mjs'
-import {bark, foliage, rings} from './trees.mjs'
+import {bark, foliage, planks, rings, sapling} from './trees.mjs'
 
 const put=block('stellaris_far_orbits'), core=block('gtoceum_core')
 const limestone=palette('855433 b77633 d99739 efb54c ffd775 ffe69c')
@@ -99,8 +99,11 @@ export function orbits(moon) {
   const wheel=stone(cheese,'dune',4)
   for (const [x,y,s] of [[1,3,1],[10,1,0],[7,9,2],[2,12,0],[13,6,0],[6,6,0]]) crater(wheel,cheese,x,y,s)
   put('cheese_block',wheel)
-  const outer=ramp('36233f 5c376f 916298'), inner=ramp('532e61 83518d b579ae')
+  const outer=ramp('42352b 705c46 9f865d'), inner=ramp('526f63 8eae94 c4d4ab')
+  const leaves=ramp('255937 579862 98c36e')
   put('barnarda_c_log',bark(outer,3))
   put('barnarda_c_log_top',rings(inner,outer))
-  put('barnarda_c_leaves',foliage(ramp('552c75 9547af d387dd'),3,true))
+  put('barnarda_c_leaves',foliage(leaves,3,true))
+  put('barnarda_c_sapling',sapling(leaves,outer))
+  put('barnarda_c_planks',planks(inner))
 }

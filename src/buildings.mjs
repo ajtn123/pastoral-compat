@@ -47,7 +47,7 @@ function frameList(source) {
 function finish(name,kind,parent) {
   // Peeling reveals the inside of the tree. Keep it close to the matching
   // plank colour, even when the tree has completely different bark.
-  const {pixels,animation}=source(kind==='stripped_log'?parent.replace(/_log_side$/,'_planks'):parent)
+  const {pixels,animation}=source(kind==='stripped_log'?parent.replace(/_log(?:_side)?$/,'_planks'):parent)
   const frames=frameList({pixels})
   if (kind==='woodwork') return joinery(name,frames,animation)
   const put=(suffix,draw)=>target('building/'+name+suffix,frames.flatMap(draw),animation?{animation}:undefined)

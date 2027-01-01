@@ -2,7 +2,7 @@
 
 Architecture, terrain and mineral specimens for **Minecraft Java 26.1.2**.
 This companion matches [Pastoral Beta 1.6.5](https://modrinth.com/resourcepack/pastoral/version/9MqUkMLk).
-It includes 2,026 standalone block sprites, 586 live masonry finishes and 111 item icons across 14 mods.
+It includes 2,034 standalone block sprites, 586 live masonry finishes and 114 item icons across 14 mods.
 
 ![Pastoral Compat masonry, joinery, glass, ores, plants and crops](preview.png)
 
@@ -16,7 +16,7 @@ Use the matching GTOCEuM Core build for live finishes and the Fusion–Iris fix.
 
 ## Building surfaces
 
-The [drawing list](src/buildings.json) records the material behind each of 402 designs. Stone and clay use the original brick courses. Mineral blocks keep their own colour, wood mosaics follow the direction of the grain, and icy surfaces inherit the source alpha. A single surface supplies the full block and its smaller shapes. The 39 [GregTech templates](src/storage.mjs) keep the two tint layers aligned for storage and raw ore blocks.
+The [drawing list](src/buildings.json) records the material behind each of 405 designs. Stone and clay use the original brick courses. Mineral blocks keep their own colour, wood mosaics follow the direction of the grain, and icy surfaces inherit the source alpha. A single surface supplies the full block and its smaller shapes. The 39 [GregTech templates](src/storage.mjs) keep the two tint layers aligned for storage and raw ore blocks.
 
 For live brick finishes, the companion ships only [strokes](assets/gtoceum_core/masonry/) and matching material maps. On atlas reload Core reads the active parent face, applies polish where appropriate, then adds cracks, growth or carving. The same strokes cover every frame. An explicit replacement colour sprite wins over the strokes. Side and end faces can have different parents.
 
@@ -26,7 +26,7 @@ Two 17-tile landscape overlays keep the base models and their random variants. G
 
 ## Materials and lighting
 
-The archive contains **3,307 LabPBR pairs**. There are 639 for Pastoral's base tiles, 2,612 for companion block surfaces and 56 in the Fusion overlay. With Fusion, 54 connection sheets replace individual glass maps and two add landscape edges. This leaves 3,253 active pairs.
+The archive contains **3,315 LabPBR pairs**. There are 639 for Pastoral's base tiles, 2,620 for companion block surfaces and 56 in the Fusion overlay. With Fusion, 54 connection sheets replace individual glass maps and two add landscape edges. This leaves 3,261 active pairs.
 
 In Photon 1.4, open **Shader Pack Settings → Materials**. Enable **Normal Mapping** and **Specular Mapping**. Keep **Texture Format** on **LabPBR** and **Parallax Occlusion Mapping** off. Height stays flat so a deposit stays registered with its host rock.
 
@@ -38,14 +38,14 @@ The counts below include standalone block and item sprites. Live layers, Fusion 
 
 | Mod | Sprites | Included |
 | --- | ---: | --- |
-| GTOCEuM Core | 591 | Carved, polished, cut and smooth surfaces, bricks, joinery, pillars, glass, star stone and planetary aliases |
+| GTOCEuM Core | 600 | Carved, polished, cut and smooth surfaces, bricks, joinery, pillars, glass, star stone and planetary aliases |
 | GregTech Modern | 278 | Tinted ores and storage blocks, stonework, concrete, industrial glass, asphalt, sheet metal and rubber trees |
 | GregTech Mineralogy | 400 | 368 ore layers, fourteen raw pieces, twelve gems and six premium cuts |
 | GregTech Chemistry | 13 | Borosilicate and laboratory windows |
 | Applied Energistics 2 | 34 | Fluix, sky stone, Certus quartz, buds and clusters |
 | ExtendedAE | 1 | Entro block |
 | Stellaris | 119 | Moon and Mars, metals, lunar plants, ice and space farms |
-| Stellaris Far Orbits | 33 | Planetary terrain, ores, Barnarda C trees and lunar cheese |
+| Stellaris Far Orbits | 35 | Planetary terrain, ores, Barnarda C wood, trees and lunar cheese |
 | Ars Nouveau | 96 | Archwood, fruit pods, source gems, sourceberry, magebloom and sourcestone |
 | Botania Revived | 374 | Livingrock, metamorphic stone, quartz, glass, magical trees, flowers, mushrooms and grass |
 | ExtraBotany | 12 | Magical metal blocks and quartz families |
