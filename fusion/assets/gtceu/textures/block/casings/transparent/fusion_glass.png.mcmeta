@@ -1,0 +1,17 @@
+{
+  "fusion": {
+    "type": "fusion:connecting",
+    "layout": "pieced",
+    "connections": {
+      "type": "fusion:and",
+      "predicates": [
+        {
+          "type": "fusion:is_same_state"
+        },
+        {
+          "type": "fusion:is_face_visible"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "edge": "pastoral_compat:block/edge/grass",
+    "particle": "pastoral_compat:block/edge/grass"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        15.024,
+        0
+      ],
+      "to": [
+        16,
+        15.024,
+        16
+      ],
+      "faces": {
+        "up": {
+          "texture": "#edge",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    }
+  ]
+}

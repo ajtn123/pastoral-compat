@@ -20,7 +20,18 @@ export function preview(file,logo,minerals,samples) {
   const gems=['red_beryl','taaffeite','grandidierite','watermelon_tourmaline','fluorite',
     'moss_agate','amazonite','amber','desert_rose','moonstone']
   const ore=id=>samples.get(id).layouts[0]
+  const architecture=name=>'gtoceum_core/building/'+name
   const rows=[
+    ['MASONRY','WEATHERING',['granite_bricks','calcite_bricks'].flatMap(face=>
+      ['','cracked_','mossy_','polished_','mossy_polished_'].map(prefix=>architecture(prefix+face)))],
+    ['SURFACES','AND RELIEF',['amethyst','mars_stone'].flatMap(rock=>
+      ['smooth_'+rock,'polished_'+rock,'cut_'+rock,'chiseled_'+rock,rock+'_bricks'].map(architecture))],
+    ['PARQUET','WOODWORK',['oak','cherry','crimson','lunar','archwood','livingwood','dreamwood',
+      'bifrost','green_iridescent','echo'].map(wood=>architecture(wood+'_mosaic'))],
+    ['GLASS','AND FRAMES',['botania/mana_glass','botania/elf_glass','botania/bifrost',
+      'gtoceum_core/chromatic_glass','gtoceum_core/force_field_glass','gtoceum_core/casings/quantum_glass',
+      'gtoceum_core/casings/plasma_field_glass','gregtech_chemistry/borosilicate_glass',
+      'gregtech_chemistry/enderium_borosilicate_glass','gregtech_chemistry/tungsten_borosilicate_glass']],
     ['GREGTECH','ORE TINTS',minerals],
     ['POCKETS','AND VEINS',gems.map(ore)],
     ['GEM CUTS','MINERALOGY',gems.map(id=>sprites.get('gregtech_mineralogy:item/minerals/materials/'+id+'/gem_overlay'))],

@@ -64,7 +64,7 @@ function masonry(material, colors, base, emblem) {
   save('smooth',cut)
   save('polished',panel(cut,'trbl',2))
   save('cobble',broken)
-  save('cobble_mossy',moss(broken))
+  save('cobble_mossy',moss(broken,'cobble'))
   save('bricks',laid)
   save('bricks_cracked',cracks(laid))
   save('bricks_mossy',moss(laid))

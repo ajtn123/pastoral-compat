@@ -89,15 +89,15 @@ function sourceStone() {
   const base=put('sourcestone',stone(colors,'tuff',8))
   const cut=put('smooth_sourcestone',smooth(base,colors))
   const gilt=palette('915e3c b87e4e e6ba65 ffdf93')
-  for (const prefix of ['','smooth_','gilded_']) {
-    const s=prefix?cut:base
+  for (const prefix of ['','smooth_','gilded_','smooth_gilded_']) {
+    const s=prefix==='smooth_gilded_'?smooth(cut,colors):prefix?cut:base
     const basket=grid((x,y,i)=>{
       const a=(x>>3)===(y>>3)?x:y
       return shade(s[i],a%4===0?7:a%4===3?-14:0)
     })
-    for (const [name,pattern] of Object.entries({small_bricks:bricks(s),large_bricks:bricks(s,8,8),
+    for (const [name,pattern] of Object.entries({small_bricks:bricks(s,8,4),large_bricks:bricks(s),
       basketweave:panel(basket),mosaic:chisel(s),alternating:bricks(s,8,8,0)})) {
-      if (prefix==='gilded_') {
+      if (prefix.endsWith('gilded_')) {
         for (const [x,y] of [[3,3],[11,11]]) stamp(pattern,gilt,x,y,'.2/313/.0')
       }
       put(prefix+'sourcestone_'+name,pattern)

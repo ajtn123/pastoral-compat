@@ -1,0 +1,387 @@
+{
+  "black_stained_glass": {
+    "targets": [
+      "black_stained_glass",
+      "black_stained_glass_pane"
+    ],
+    "tiles": [
+      "ctm/glass/black_stained_glass/0",
+      "ctm/glass/black_stained_glass/1",
+      "ctm/glass/black_stained_glass/2",
+      "ctm/glass/black_stained_glass/3",
+      "ctm/glass/black_stained_glass/4"
+    ]
+  },
+  "blue_stained_glass": {
+    "targets": [
+      "blue_stained_glass",
+      "blue_stained_glass_pane"
+    ],
+    "tiles": [
+      "ctm/glass/blue_stained_glass/0",
+      "ctm/glass/blue_stained_glass/1",
+      "ctm/glass/blue_stained_glass/2",
+      "ctm/glass/blue_stained_glass/3",
+      "ctm/glass/blue_stained_glass/4"
+    ]
+  },
+  "brown_stained_glass": {
+    "targets": [
+      "brown_stained_glass",
+      "brown_stained_glass_pane"
+    ],
+    "tiles": [
+      "ctm/glass/brown_stained_glass/0",
+      "ctm/glass/brown_stained_glass/1",
+      "ctm/glass/brown_stained_glass/2",
+      "ctm/glass/brown_stained_glass/3",
+      "ctm/glass/brown_stained_glass/4"
+    ]
+  },
+  "cyan_stained_glass": {
+    "targets": [
+      "cyan_stained_glass",
+      "cyan_stained_glass_pane"
+    ],
+    "tiles": [
+      "ctm/glass/cyan_stained_glass/0",
+      "ctm/glass/cyan_stained_glass/1",
+      "ctm/glass/cyan_stained_glass/2",
+      "ctm/glass/cyan_stained_glass/3",
+      "ctm/glass/cyan_stained_glass/4"
+    ]
+  },
+  "glass": {
+    "targets": [
+      "glass",
+      "glass_pane"
+    ],
+    "tiles": [
+      "ctm/glass/glass/a",
+      "ctm/glass/glass/b",
+      "ctm/glass/glass/c",
+      "ctm/glass/glass/d",
+      "ctm/glass/glass/e"
+    ]
+  },
+  "gray_stained_glass": {
+    "targets": [
+      "gray_stained_glass",
+      "gray_stained_glass_pane"
+    ],
+    "tiles": [
+      "ctm/glass/gray_stained_glass/0",
+      "ctm/glass/gray_stained_glass/1",
+      "ctm/glass/gray_stained_glass/2",
+      "ctm/glass/gray_stained_glass/3",
+      "ctm/glass/gray_stained_glass/4"
+    ]
+  },
+  "green_stained_glass": {
+    "targets": [
+      "green_stained_glass",
+      "green_stained_glass_pane"
+    ],
+    "tiles": [
+      "ctm/glass/green_stained_glass/0",
+      "ctm/glass/green_stained_glass/1",
+      "ctm/glass/green_stained_glass/2",
+      "ctm/glass/green_stained_glass/3",
+      "ctm/glass/green_stained_glass/4"
+    ]
+  },
+  "light_blue_stained_glass": {
+    "targets": [
+      "light_blue_stained_glass",
+      "light_blue_stained_glass_pane"
+    ],
+    "tiles": [
+      "ctm/glass/light_blue_stained_glass/0",
+      "ctm/glass/light_blue_stained_glass/1",
+      "ctm/glass/light_blue_stained_glass/2",
+      "ctm/glass/light_blue_stained_glass/3",
+      "ctm/glass/light_blue_stained_glass/4"
+    ]
+  },
+  "light_gray_stained_glass": {
+    "targets": [
+      "light_gray_stained_glass",
+      "light_gray_stained_glass_pane"
+    ],
+    "tiles": [
+      "ctm/glass/light_gray_stained_glass/0",
+      "ctm/glass/light_gray_stained_glass/1",
+      "ctm/glass/light_gray_stained_glass/2",
+      "ctm/glass/light_gray_stained_glass/3",
+      "ctm/glass/light_gray_stained_glass/4"
+    ]
+  },
+  "lime_stained_glass": {
+    "targets": [
+      "lime_stained_glass",
+      "lime_stained_glass_pane"
+    ],
+    "tiles": [
+      "ctm/glass/lime_stained_glass/0",
+      "ctm/glass/lime_stained_glass/1",
+      "ctm/glass/lime_stained_glass/2",
+      "ctm/glass/lime_stained_glass/3",
+      "ctm/glass/lime_stained_glass/4"
+    ]
+  },
+  "magenta_stained_glass": {
+    "targets": [
+      "magenta_stained_glass",
+      "magenta_stained_glass_pane"
+    ],
+    "tiles": [
+      "ctm/glass/magenta_stained_glass/0",
+      "ctm/glass/magenta_stained_glass/1",
+      "ctm/glass/magenta_stained_glass/2",
+      "ctm/glass/magenta_stained_glass/3",
+      "ctm/glass/magenta_stained_glass/4"
+    ]
+  },
+  "orange_stained_glass": {
+    "targets": [
+      "orange_stained_glass",
+      "orange_stained_glass_pane"
+    ],
+    "tiles": [
+      "ctm/glass/orange_stained_glass/0",
+      "ctm/glass/orange_stained_glass/1",
+      "ctm/glass/orange_stained_glass/2",
+      "ctm/glass/orange_stained_glass/3",
+      "ctm/glass/orange_stained_glass/4"
+    ]
+  },
+  "pink_stained_glass": {
+    "targets": [
+      "pink_stained_glass",
+      "pink_stained_glass_pane"
+    ],
+    "tiles": [
+      "ctm/glass/pink_stained_glass/0",
+      "ctm/glass/pink_stained_glass/1",
+      "ctm/glass/pink_stained_glass/2",
+      "ctm/glass/pink_stained_glass/3",
+      "ctm/glass/pink_stained_glass/4"
+    ]
+  },
+  "purple_stained_glass": {
+    "targets": [
+      "purple_stained_glass",
+      "purple_stained_glass_pane"
+    ],
+    "tiles": [
+      "ctm/glass/purple_stained_glass/0",
+      "ctm/glass/purple_stained_glass/1",
+      "ctm/glass/purple_stained_glass/2",
+      "ctm/glass/purple_stained_glass/3",
+      "ctm/glass/purple_stained_glass/4"
+    ]
+  },
+  "red_stained_glass": {
+    "targets": [
+      "red_stained_glass",
+      "red_stained_glass_pane"
+    ],
+    "tiles": [
+      "ctm/glass/red_stained_glass/0",
+      "ctm/glass/red_stained_glass/1",
+      "ctm/glass/red_stained_glass/2",
+      "ctm/glass/red_stained_glass/3",
+      "ctm/glass/red_stained_glass/4"
+    ]
+  },
+  "white_stained_glass": {
+    "targets": [
+      "white_stained_glass",
+      "white_stained_glass_pane"
+    ],
+    "tiles": [
+      "ctm/glass/white_stained_glass/0",
+      "ctm/glass/white_stained_glass/1",
+      "ctm/glass/white_stained_glass/2",
+      "ctm/glass/white_stained_glass/3",
+      "ctm/glass/white_stained_glass/4"
+    ]
+  },
+  "yellow_stained_glass": {
+    "targets": [
+      "yellow_stained_glass",
+      "yellow_stained_glass_pane"
+    ],
+    "tiles": [
+      "ctm/glass/yellow_stained_glass/0",
+      "ctm/glass/yellow_stained_glass/1",
+      "ctm/glass/yellow_stained_glass/2",
+      "ctm/glass/yellow_stained_glass/3",
+      "ctm/glass/yellow_stained_glass/4"
+    ]
+  },
+  "dirt": {
+    "targets": [
+      "cobblestone",
+      "mossy_cobblestone",
+      "stone",
+      "coal_ore",
+      "copper_ore",
+      "iron_ore",
+      "gold_ore",
+      "emerald_ore",
+      "lapis_ore",
+      "redstone_ore",
+      "diamond_ore",
+      "andesite",
+      "diorite",
+      "granite",
+      "dripstone_block",
+      "tuff",
+      "calcite",
+      "deepslate",
+      "cobbled_deepslate",
+      "smooth_basalt",
+      "gravel",
+      "suspicious_gravel",
+      "deepslate_coal_ore",
+      "deepslate_copper_ore",
+      "deepslate_iron_ore",
+      "deepslate_gold_ore",
+      "deepslate_emerald_ore",
+      "deepslate_lapis_ore",
+      "deepslate_redstone_ore",
+      "deepslate_diamond_ore",
+      "sandstone",
+      "red_sandstone",
+      "mud",
+      "farmland",
+      "terracotta",
+      "yellow_terracotta",
+      "orange_terracotta",
+      "red_terracotta",
+      "magenta_terracotta",
+      "purple_terracotta",
+      "pink_terracotta",
+      "white_terracotta",
+      "gray_terracotta",
+      "light_gray_terracotta",
+      "black_terracotta",
+      "brown_terracotta",
+      "green_terracotta",
+      "lime_terracotta",
+      "blue_terracotta",
+      "light_blue_terracotta",
+      "cyan_terracotta",
+      "blackstone",
+      "stone_bricks",
+      "cracked_stone_bricks",
+      "mossy_stone_bricks",
+      "deepslate_bricks",
+      "cracked_deepslate_bricks",
+      "deepslate_tiles",
+      "packed_mud",
+      "cracked_deepslate_tiles",
+      "mushroom_stem",
+      "obsidian",
+      "crying_obsidian",
+      "bedrock",
+      "sand",
+      "red_sand"
+    ],
+    "tiles": [
+      "ctm/nature/dirt/0",
+      "ctm/nature/dirt/1",
+      "ctm/nature/dirt/2",
+      "ctm/nature/dirt/3",
+      "ctm/nature/dirt/4",
+      "ctm/nature/dirt/5",
+      "ctm/nature/dirt/6",
+      "ctm/nature/dirt/7",
+      "ctm/nature/dirt/8",
+      "ctm/nature/dirt/9",
+      "ctm/nature/dirt/10",
+      "ctm/nature/dirt/11",
+      "ctm/nature/dirt/12",
+      "ctm/nature/dirt/13",
+      "ctm/nature/dirt/14",
+      "ctm/nature/dirt/15",
+      "ctm/nature/dirt/16"
+    ],
+    "neighbors": [
+      "dirt",
+      "coarse_dirt",
+      "rooted_dirt",
+      "farmland"
+    ]
+  },
+  "grass": {
+    "targets": [
+      "stone",
+      "diorite",
+      "andesite",
+      "granite",
+      "grass_block",
+      "dirt",
+      "rooted_dirt",
+      "coarse_dirt",
+      "clay",
+      "mud",
+      "packed_mud",
+      "cobblestone",
+      "mossy_cobblestone",
+      "sand",
+      "red_sand",
+      "gravel",
+      "gold_ore",
+      "iron_ore",
+      "coal_ore",
+      "lapis_ore",
+      "diamond_ore",
+      "redstone_ore",
+      "stone_bricks",
+      "cracked_stone_bricks",
+      "mossy_stone_bricks",
+      "brown_concrete_powder",
+      "dirt_path",
+      "farmland",
+      "mycelium",
+      "deepslate",
+      "cobbled_deepslate"
+    ],
+    "tiles": [
+      "ctm/nature/grass/0",
+      "ctm/nature/grass/1",
+      "ctm/nature/grass/2",
+      "ctm/nature/grass/3",
+      "ctm/nature/grass/4",
+      "ctm/nature/grass/5",
+      "ctm/nature/grass/6",
+      "ctm/nature/grass/7",
+      "ctm/nature/grass/8",
+      "ctm/nature/grass/9",
+      "ctm/nature/grass/10",
+      "ctm/nature/grass/11",
+      "ctm/nature/grass/12",
+      "ctm/nature/grass/13",
+      "ctm/nature/grass/14",
+      "ctm/nature/grass/15",
+      "ctm/nature/grass/16"
+    ],
+    "neighbors": [
+      "grass_block"
+    ]
+  },
+  "tinted_glass": {
+    "targets": [
+      "tinted_glass"
+    ],
+    "tiles": [
+      "ctm/tinted_glass/0",
+      "ctm/tinted_glass/1",
+      "ctm/tinted_glass/2",
+      "ctm/tinted_glass/3",
+      "ctm/tinted_glass/4"
+    ]
+  }
+}

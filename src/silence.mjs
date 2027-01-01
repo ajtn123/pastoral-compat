@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: CC-BY-NC-SA-4.0
-import {animated, at, block, clear, flip, grid, inlays, mix, palette, shade, stamp, tile} from './pixels.mjs'
+import {animated, at, block, clear, flip, grid, inlays, mix, palette, shade, stamp, tile, write} from './pixels.mjs'
 import {bricks, chisel, cobble, ore, oreColors, panel, ramp, smooth, stone} from './stone.mjs'
 import {vein} from './minerals.mjs'
-import {foliage, tree} from './trees.mjs'
+import {foliage, planks, tree} from './trees.mjs'
 
 const put=block('world_of_silence')
 const cyan=ramp('104259 37a9b0 a9fbe2'), red=ramp('48152d ac3236 ffb26a')
@@ -14,6 +14,8 @@ const silenceOre=ramp('421335 a3237a ff94cc'), sculk=ramp('0a424e 1b8581 63e6bc'
 function geology() {
   const blue=ramp('0b2833 16505c 348183')
   const upper=put('x-ray',stone(blue,'tuff',4))
+  // Mineralogy resolves the host by its sprite ID as well as by block ID.
+  write('assets/world_of_silence/models/block/x-ray.json', '{"parent":"world_of_silence:block/sculkstone"}\n')
   put('v2',cobble(blue))
   put('stone-bricks-2',bricks(smooth(upper,blue)))
   // Additional shipped source sprites. The 1.8 models use the composites
@@ -87,6 +89,36 @@ function woods() {
     ]) stamp(floor,leaves,x,y,p)
     put(litter,floor)
   }
+}
+
+// The two 17px workstation faces and an unused 16x8 mineral side limit
+// mipmapping for every sprite in the block atlas. Draw all three at 16px.
+function workshop() {
+  const wood=planks(ramp('583326 985b3b d29a61'))
+  const enamel=planks(ramp('1c5158 3a8786 97c7ad'))
+  const metal=palette('352a28 614836 a47949 d6b375 366162 6bb0a4 b6dcc1')
+  const bench=grid((x,y,i)=>{
+    const u=Math.min(x,15-x),v=Math.min(y,15-y)
+    if (!u || !v) return metal[x===15 || y===15?0:2]
+    if (Math.max(u,v)<3) return metal[8-u-v]
+    return shade(wood[i],u===1||v===1?-20:0)
+  })
+  // Two recessed sockets meet at a narrow inlaid channel.
+  stamp(bench,metal,2,5,'.111....111./10440..10440/04654..04554/044400004440/.000....000./.232....232.')
+  put('potion_combiner',bench)
+  const side=grid((x,y)=>{
+    const u=Math.min(x,15-x)
+    if (y===0 || y===14) return metal[2]
+    if (y===1 || y===15 || !u || u===5) return metal[0]
+    if (u<5) return shade(enamel[at(y,x)],u===1?-12:0)
+    return wood[at(y,x)]
+  })
+  for (const x of [2,12]) for (const y of [3,11]) stamp(side,metal,x,y,'32/10')
+  stamp(side,metal,6,4,'2332/1..1/.44./.56./4554/4444/.00.')
+  put('potion_combiner_side',side)
+  const garnet=stone(ramp('391723 692434 a54340'),'rift')
+  for (const [x,y] of [[2,4],[7,8],[13,5],[11,14]]) stamp(garnet,metal,x,y,'32/.1')
+  put('seite',garnet)
 }
 
 function greenery() {
@@ -206,6 +238,7 @@ function caves() {
 export function silence() {
   geology()
   woods()
+  workshop()
   greenery()
   caves()
 }

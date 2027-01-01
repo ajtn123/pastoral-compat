@@ -1,14 +1,18 @@
 // SPDX-License-Identifier: CC-BY-NC-SA-4.0
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {pngBytes,sprites} from './pixels.mjs'
+import {blocks,pngBytes,sprites} from './pixels.mjs'
 import {illustrate} from './mineralogy.mjs'
 import {facetMaps,relight,rockMaps} from './lighting.mjs'
 
 const url=bytes=>'data:image/png;base64,'+bytes.toString('base64')
 
 function entry(id) {
-  const bytes=readFileSync('assets/'+id.replace(':','/textures/')+'.png')
+  // Live finishes have no standalone colour file. Use every frame of the
+  // composite that the generator already built for the material maps.
+  const file='assets/'+id.replace(':','/textures/')+'.png'
+  const block=blocks.get(file)
+  const bytes=block?.layer?pngBytes(block.pixels,block.width,block.pixels.length/block.width,file):readFileSync(file)
   const width=bytes.readUInt32BE(16),frames=bytes.readUInt32BE(20)/width
   assert(Number.isInteger(frames),id)
   return {id,width,frames,image:url(bytes)}

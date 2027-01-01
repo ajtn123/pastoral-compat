@@ -73,7 +73,7 @@ function metamorphic() {
     }
     if (kind==='plains') put(prefix+'bricks_top',bricks(cut,8,8))
     if (kind==='swamp') {
-      put(prefix+'cobblestone_1',moss(broken))
+      put(prefix+'cobblestone_1',moss(broken,'cobble'))
       for (const [stem,side] of [[prefix,masonry],['chiseled_'+prefix,carved]]) {
         put(stem+'bricks_bottom',side.map(p=>shade(p,-9)))
         put(stem+'bricks_top',moss(side))

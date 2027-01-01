@@ -1,4 +1,6 @@
 // SPDX-License-Identifier: CC-BY-NC-SA-4.0
+import {sample} from './samples.mjs'
+import {courses,polish} from './finish.mjs'
 import {animated,at,block,clear,grid,inlays,mix,palette,png,shade,stamp,tile,write} from './pixels.mjs'
 import {metal,vein} from './minerals.mjs'
 import {bricks,chisel,cobble,cracks,crater,ore,panel,pillar,ramp,smooth,stone} from './stone.mjs'
@@ -279,9 +281,10 @@ function ice() {
   put('icicle_top',glaze)
   const fringe=[11,14,10,7,11,9,5,6,9,12,10,8,3,7,9,12]
   put('icicle_side',grid((x,y,i)=>y<fringe[x]?glaze[i]:clear))
-  put('packed_ice_bricks',bricks(base))
-  put('polished_packed_ice',panel(base))
-  column('packed_ice_pillar',base)
+  const packed=sample('packed_ice')
+  put('packed_ice_bricks',courses(packed,'ice'))
+  put('polished_packed_ice',polish(packed,'polished'))
+  column('packed_ice_pillar',packed)
   const cold=ramp('192637 34485e 80b6ce')
   const magma=cobble(cold)
   const flux=palette('569494 68bec3 8ae5df')

@@ -1,0 +1,24 @@
+{
+  "fusion": {
+    "type": "fusion:connecting",
+    "layout": "pieced",
+    "connections": {
+      "type": "fusion:and",
+      "predicates": [
+        {
+          "type": "fusion:is_same_block"
+        },
+        {
+          "type": "fusion:is_face_visible"
+        }
+      ]
+    },
+    "render_type": "translucent"
+  },
+  "animation": {
+    "frametime": 60,
+    "interpolate": true,
+    "width": 80,
+    "height": 16
+  }
+}

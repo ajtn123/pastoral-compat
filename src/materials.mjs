@@ -34,13 +34,22 @@ const glow=finish(.46,178,13,0,104)
 const lamp=finish(.2,132,11,0,82)
 
 export function ground(name) {
+  if (/glass|^bifrost$/.test(name)) return glass
+  if (/froglight|shroomlight/.test(name)) return lamp
+  if (/^(?:dried_kelp|(?:nether|warped)_wart)|(?:straw|rice)_bale|tatami/.test(name)) return cloth
+  if (/honeycomb_block/.test(name)) return ceramic
+  if (/fluix|corporea|source_gem|mana_diamond|entro_block/.test(name)) return gem
+  if (/^(?:cut_|polished_|smooth_)?(?:gold|iron|diamond)_block$/.test(name)) {
+    return name.includes('gold')?gold:name.includes('diamond')?diamond:iron
+  }
+  if (/metalsheet/.test(name)) return patina
+  if (/studs_/.test(name)) return finish(.22,49,9,4)
+  if (/plating_block|(?:manasteel|terrasteel|alfsteel|elementium|aerialite|orichalcos|photonium|shadowium|novite|desh|titanium)_block/.test(name)) return metal
+  if (/mosaic$/.test(name) && !/sourcestone/.test(name)) return wood
   if (/^(?:glowstone|sea_lantern|redstone_lamp_on|shining_obsidian|star_stone)$|_emissive$/.test(name)) return lamp
-  if (/glass/.test(name)) return glass
   if (/(^|_)ice(_|$)|icicle/.test(name)) return ice
   if (/amethyst|crystal|vitreus|quarz|gem|emerald_block|dragonstone/.test(name)) return gem
-  if (/diamond_block/.test(name)) return diamond
   if (/quartz|prismarine|shimmerrock|lapis_block|budding/.test(name)) return quartz
-  if (name==='gold_block') return gold
   if (/^iron_|anvil|hopper|cauldron/.test(name)) return iron
   if (/copper|lightning_rod/.test(name) && !name.includes('raw_')) {
     return /oxidized|weathered|exposed/.test(name)?patina:copper
@@ -52,7 +61,7 @@ export function ground(name) {
   if (/wool|hay_block/.test(name)) return cloth
   if (/leaves|leaf|flower|blossom|sapling|mushroom|crop|fruit|bloom|tall_grass|vines|bush|kelp|tulip|planz|blute|plant|lilypad|berry|moss_block|carpet/.test(name)) return leaf
   if (/dirt|grass|nylium|farmland|soil|podzol|mycelium|compost|regolith|grunt|mulch/.test(name)) return soil
-  if (/planks|door|fence|shelf|barrel|ladder|bamboo|^mosaic|beehive|bee_nest|jukebox|crafting_table|note_block|stripped_|framed_|log_top/.test(name)) return wood
+  if (/planks|door|fence|shelf|barrel|ladder|bamboo|^mosaic|beehive|bee_nest|jukebox|crafting_table|note_block|stripped_|framed_|log_top|potion_combiner/.test(name)) return wood
   if (/log|_stem/.test(name)) return bark
   if (/(^|_)sand(_|$)|dust|powder|snow|ash_layer/.test(name)) return dust
   if (/polished|smooth|obsidian/.test(name)) return polished
@@ -80,6 +89,16 @@ export function finishes(file) {
   const name=file.split('/').at(-1).slice(0,-4)
   const scope=/\/(?:minerals\/[^/]+|material_sets)\/([^/]+)\//.exec(file)?.[1]
   let host=ground(name)
+  if (file.includes('/material_sets/')) {
+    // Do not mark an entire icon set as iron. Many non-metals reuse the
+    // same two tinted surfaces. Both passes must reflect the same relief.
+    if (/^raw_ore_block/.test(name)) host=aggregate
+    if (/^block(_secondary)?$/.test(name)) {
+      host=({emerald:gem,opal:gem,netherstar:gem,lapis:cleavage,shiny:polished,quartz,
+        lignite:grain,fine:dust,powder:dust,sand:dust,paper:cloth,wood,glass,
+        dull:patina,radioactive:patina})[scope]??stone
+    }
+  }
   if (file.includes('/farmersdelight/') && host===stone) host=leaf
   if (file.includes('/stones/') && file.includes('_concrete/') && name==='stone') host=concrete
   // The structure of a composite is always rock outside the mineral seam.

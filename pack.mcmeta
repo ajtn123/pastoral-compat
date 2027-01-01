@@ -2,6 +2,10 @@
   "pack": {
     "min_format": [84, 0],
     "max_format": [84, 0],
-    "description": "Pastoral Compat • Minerals, forests, planetary terrain and LabPBR"
+    "description": "Pastoral Compat • Architecture, landscapes, Fusion and LabPBR"
+  },
+  "fusion": {
+    "minimum_version": "1.3.18",
+    "overrides_folder": "fusion"
   }
 }

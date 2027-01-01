@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: CC-BY-NC-SA-4.0
+import {courses} from './finish.mjs'
 import {block,clear,grid,mix,palette,shade,stamp} from './pixels.mjs'
 import {bricks,chisel,panel,pillar,ramp,smooth,stone} from './stone.mjs'
 
@@ -44,9 +45,9 @@ export function quartz() {
   put('quartz_block_empty',smooth(milky,certus))
   connected('cut_quartz_block',bricks(milky,8,8,0))
   put('smooth_quartz_block',crystal)
-  put('quartz_bricks',bricks(milky))
+  put('quartz_bricks',courses(milky,'quartz_bricks'))
   const column=pillar(milky)
-  // Athena selects these three side faces at different heights. Keep
+  // These three side faces occur at different heights. Keep
   // the vertical fluting continuous where adjacent blocks meet.
   put('quartz_pillar_top',panel(column.side,'t'))
   put('quartz_pillar_bottom',panel(column.side,'b'))

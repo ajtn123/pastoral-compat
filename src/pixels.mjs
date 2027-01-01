@@ -51,7 +51,7 @@ function sameFile(file,expected) {
 export function write(file, bytes) {
   assert(!files.has(file), 'Duplicate output ' + file)
   files.add(file)
-  if (checking && (file.startsWith('assets/') || file==='pack.png' || file==='preview.png')) {
+  if (checking && (file.startsWith('fusion/') || file.startsWith('assets/') || file==='pack.png' || file==='preview.png')) {
     assert(sameFile(file,Buffer.from(bytes)), 'Regenerate ' + file)
   } else {
     mkdirSync(dirname(file), {recursive:true})

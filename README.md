@@ -1,44 +1,63 @@
 # Pastoral Compat
 
-Modded landscapes and mineral specimens for **Minecraft Java 26.1.2**. This independent companion to [Pastoral](https://modrinth.com/resourcepack/pastoral) includes 1,375 block textures, 32 item icons and 56 animations across eleven mods.
+Architecture, terrain and mineral specimens for **Minecraft Java 26.1.2**.
+This companion matches [Pastoral Beta 1.6.5](https://modrinth.com/resourcepack/pastoral/version/9MqUkMLk).
+It includes 2,026 standalone block sprites, 586 live masonry finishes and 111 item icons across 14 mods.
 
-![Pastoral Compat ore, stone, crystal, plant and crop samples](preview.png)
+![Pastoral Compat masonry, joinery, glass, ores, plants and crops](preview.png)
 
 ## Installation
 
-1. Install Pastoral separately. The reference version is [Beta 1.6.4](https://modrinth.com/resourcepack/pastoral/version/6W31UG4I).
-2. Copy this folder to `resourcepacks/`. For a ZIP, include `pack.mcmeta`, `pack.png`, `assets/`, `LICENSE` and `NOTICE.md` at the archive root.
-3. Open **Options → Resource Packs**. Enable both packs and place **Pastoral Compat** above **Pastoral** and mod resources.
+1. Install Pastoral Beta 1.6.5 separately.
+2. Copy this folder to `resourcepacks/`. A ZIP needs `pack.mcmeta`, `pack.png`, `assets/`, `fusion/`, `LICENSE` and `NOTICE.md` at the root.
+3. Open **Options → Resource Packs** and place **Pastoral Compat** above **Pastoral** and mod resources.
 
-The color textures work without shaders. For the optional surface effects, use Iris and a shader pack that supports LabPBR. The maps for vanilla blocks match Pastoral Beta 1.6.4. They may be misaligned with a different base pack.
+Use the matching GTOCEuM Core build for live finishes and the Fusion–Iris fix. Without Fusion, clients see individual tiles. Colour textures work without shaders. If you switch base packs, disable this companion too. Its maps, block models and palettes depend on this version of Pastoral.
+
+## Building surfaces
+
+The [drawing list](src/buildings.json) records the material behind each of 402 designs. Stone and clay use the original brick courses. Mineral blocks keep their own colour, wood mosaics follow the direction of the grain, and icy surfaces inherit the source alpha. A single surface supplies the full block and its smaller shapes. The 39 [GregTech templates](src/storage.mjs) keep the two tint layers aligned for storage and raw ore blocks.
+
+For live brick finishes, the companion ships only [strokes](assets/gtoceum_core/masonry/) and matching material maps. On atlas reload Core reads the active parent face, applies polish where appropriate, then adds cracks, growth or carving. The same strokes cover every frame. An explicit replacement colour sprite wins over the strokes. Side and end faces can have different parents.
+
+The [Fusion generator](src/fusion.mjs) converts 35 compact glass and pane rules into 18 glass sheets. It also draws 36 modded window sheets and applies pane culling to 61 pane types. Four GregTech glasses have both a standalone sprite with a 2×2 companion and a 5×1 Fusion strip. The conditional folder contains matching colour, normal and specular strips so Iris can read the layout directly from the colour resource.
+
+Two 17-tile landscape overlays keep the base models and their random variants. Grass follows the biome on exposed, unsnowed tops. Dirt contacts can extend around the sides. Paths and farmland have a separate height. The rules also cover 210 [modded stone, cobble and brick blocks](src/targets.json). Machined surfaces and partial shapes keep their clean edges.
 
 ## Materials and lighting
 
-Pastoral Compat supplies **1,989 pairs** of normal and specular maps. They follow all 1,375 modded block textures and 614 of Pastoral's own tiles, including ore veins, stonework, wood, concrete, glass and metals. The base pack still supplies the vanilla colors. Items keep their painted highlights.
+The archive contains **3,307 LabPBR pairs**. There are 639 for Pastoral's base tiles, 2,612 for companion block surfaces and 56 in the Fusion overlay. With Fusion, 54 connection sheets replace individual glass maps and two add landscape edges. This leaves 3,253 active pairs.
 
-In Photon 1.4, open **Shader Pack Settings → Materials**. Enable **Normal Mapping** and **Specular Mapping**. Keep **Texture Format** on **LabPBR** and **Parallax Occlusion Mapping** off. Every height channel is flat so a deposit stays registered with its host rock. No shader files need patching.
+In Photon 1.4, open **Shader Pack Settings → Materials**. Enable **Normal Mapping** and **Specular Mapping**. Keep **Texture Format** on **LabPBR** and **Parallax Occlusion Mapping** off. Height stays flat so a deposit stays registered with its host rock.
 
-The generator draws each mineral as a continuous surface before separating the tint and highlight layers. Gems catch narrow reflections, sands stay dull and the four Anima Leyline minerals have luminous accents. Animated maps use the same frames and timing as the color sheet. The profiles live in [materials.mjs](src/materials.mjs).
+The generator draws each mineral as a continuous surface before separating the tint and highlight layers. Gems catch narrow reflections, sands stay dull and the four Anima Leyline minerals have luminous accents. Animated maps use the same frames and timing as the colour sheet. Empty Fusion tiles are empty in both maps to preserve piece ordering. Non-emissive specular pixels on the remaining pieces use LabPBR's 255 sentinel. The profiles live in [materials.mjs](src/materials.mjs).
 
 ## Coverage
 
-| Mod | Textures | Included |
+The counts below include standalone block and item sprites. Live layers, Fusion replacements, material maps, entity sheets and GUI sprites are counted separately.
+
+| Mod | Sprites | Included |
 | --- | ---: | --- |
-| GregTech Modern | 179 | Two-layer ore masks, emissive and small deposits, surface indicators, stonework, concrete, asphalt and rubber trees |
-| GregTech Mineralogy | 400 | 368 ore layers, fourteen raw pieces, twelve gems and six premium cuts for Red Beryl, Taaffeite and Grandidierite |
-| Applied Energistics 2 | 33 | Sky stone, Certus quartz, buds, clusters, four budding damage stages and connected stonework |
-| Stellaris | 114 | Moon and Mars, minerals, lunar plants and vines, ice, space farm states and development-build texture names |
-| Stellaris Far Orbits | 33 | Planetary terrain and ores, Barnarda C trees and lunar cheese |
-| GTOCEuM Core | 18 | Planetary stone and soil aliases, obsidian variants, star stone and polished andesite |
-| Ars Nouveau | 90 | Archwood, fruit pods, sourceberry, magebloom and sourcestone |
-| Botania Revived | 364 | Livingrock, metamorphic stone, quartz, magical trees, flowers, mushrooms and grass |
-| Masterful Botany | 5 | Livingrock deposits, raw elementium and dreamwood leaves |
-| World of Silence | 109 | Sculk stone and echo slade deposits, masonry, four wood families, foliage, dripstone and kelp |
-| Farmer's Delight | 62 | Soil, compost, wild vegetables, cultivated growth stages and mushroom colonies |
+| GTOCEuM Core | 591 | Carved, polished, cut and smooth surfaces, bricks, joinery, pillars, glass, star stone and planetary aliases |
+| GregTech Modern | 278 | Tinted ores and storage blocks, stonework, concrete, industrial glass, asphalt, sheet metal and rubber trees |
+| GregTech Mineralogy | 400 | 368 ore layers, fourteen raw pieces, twelve gems and six premium cuts |
+| GregTech Chemistry | 13 | Borosilicate and laboratory windows |
+| Applied Energistics 2 | 34 | Fluix, sky stone, Certus quartz, buds and clusters |
+| ExtendedAE | 1 | Entro block |
+| Stellaris | 119 | Moon and Mars, metals, lunar plants, ice and space farms |
+| Stellaris Far Orbits | 33 | Planetary terrain, ores, Barnarda C trees and lunar cheese |
+| Ars Nouveau | 96 | Archwood, fruit pods, source gems, sourceberry, magebloom and sourcestone |
+| Botania Revived | 374 | Livingrock, metamorphic stone, quartz, glass, magical trees, flowers, mushrooms and grass |
+| ExtraBotany | 12 | Magical metal blocks and quartz families |
+| Masterful Botany | 6 | Livingrock deposits, raw elementium and dreamwood |
+| World of Silence | 112 | Sculk stone, echo slade, masonry, wood families, potion combiner, foliage, dripstone and kelp |
+| Farmer's Delight | 68 | Straw, rice, tatami, soil, compost, vegetables and mushroom colonies |
 
 GregTech supplies the host block and both mineral tints at runtime. The first preview row illustrates the masks with sample colors. Stellaris titanium models use the active pack's stone and deepslate, including the deepslate end faces. The pack also supplies missing Mars iron ore and iridescent leaf sprites requested by mod models.
 
 Most sprites use 16×16 pixels per frame. Eight archfruit pods and four space farm sheets retain larger grids to fit their models. The archive includes alternate names and dormant layers, so the number of visible textures depends on mod versions and settings.
+
+The potion combiner and the dormant `seite` tile in World of Silence use 16×16 drawings here. Their original 17×17 and 16×8 images reduce the mip levels of the entire block atlas, including distant walls and windows.
 
 ## Mineralogy
 
@@ -56,13 +75,15 @@ Edit the palettes and pixel grids in [src](src). Run these commands from the pac
 
 | Command | Result |
 | --- | --- |
-| `node draw.mjs` | Regenerate all assets, the pack icon and the sample sheet. |
+| `node draw.mjs` | Regenerate the drawings, material maps, Fusion sheets, pack icon and sample sheet. |
 | `node draw.mjs --check` | Verify the tracked artwork, model data, maps, facet alignment, light response, animation schedules and pack format without writing files. |
 | `node draw.mjs --check ../gallery.html` | Make a self-contained offline gallery with one example per design and a browser for all textures. |
 
 In **Minerals**, select a rock or ore. Choose **Directional light** and move the light across the facets, or inspect the normals, smoothness and emission individually. The preview uses a single white light and the first frame of each host. It omits environmental reflections and post-processing. Drag the frame slider on an exquisite gem to inspect the reflection. **All textures** shows the individual color layers and can tile any frame.
 
-To verify the 614 base-pack swatches against the original archive, run `node src/import-pastoral.mjs "path/to/Pastoral Beta 1.6.4.zip" --check` with JDK 17 or newer. Omit `--check` to refresh the swatches, then run `node draw.mjs`. The importer checks the release hash and records only relief and mineral masks. See [NOTICE.md](NOTICE.md) for the source and changes.
+When changing the Core catalogue, first run `node src/import-buildings.mjs ../../core` from this submodule. It reads the two checked-in family and finish tables. Pass `--check` to compare without writing.
+
+To refresh the Pastoral references, run `node src/import-pastoral.mjs "path/to/Pastoral Beta 1.6.5.zip"` with JDK 17 or newer, followed by `node draw.mjs`. The importer verifies the archive's SHA-512, records selected indexed tiles, relief swatches and connection rules, and writes 39 [repaired models](src/repairs.mjs). Pass `--check` to the importer to compare those files with the pinned release. See [NOTICE.md](NOTICE.md) for credits and changes.
 
 To preview a specific modpack, add `--catalog` and pipe a JSON array to standard input. Each row needs a short mineral `id`, a `host`, the resolved artwork `scope` and a `colors` array of one or two six-digit RGB strings. Optional `name` and `relatives` fields supply a display name and searchable family, group and section IDs. Include all reference pairs from [facets.mjs](src/facets.mjs). The generator checks their colors and selected designs.
 

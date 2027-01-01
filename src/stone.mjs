@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: CC-BY-NC-SA-4.0
 import {at, grid, inlays, mix, palette, shade, stamp, tile} from './pixels.mjs'
+import {courses,joints,rubble} from './finish.mjs'
+import {paint,cracksFor,mossFor} from './weather.mjs'
 import {inset, vein} from './minerals.mjs'
 
 // Six values leave room for a chipped edge and a small sunlit facet.
@@ -239,39 +241,18 @@ export function panel(base, edges='trbl', bevel=1) {
 }
 
 export function cobble(colors, worn=false) {
-  const p = tile(colors,`
-1001121001110001
-0544210543320543
-1433201432211432
-1322100322100322
-0110054100054110
-5000543301443320
-4310432101322210
-3210221000110001
-1101000541005443
-0054430433204332
-1033320322103221
-4022210011001100
-3101105433054005
-2100504332033214
-1004313221022112
-0053210111001100`)
+  const p=rubble(stone(colors,'clast'),worn)
   return worn ? p.map((v,i)=>shade(v,[0,0,1,-3,0,3,0][i%7])) : p
 }
 
-export function bricks(base,w=8,h=4,offset=w/2) {
-  return grid((x,y,i)=>{
-    const row=Math.floor(y/h), u=(x+row*offset)%w, v=y%h
-    const light = [0,3,-4,2,-2,1][(Math.floor((x+row*offset)/w)+row*3)%6]
-    let delta=light
-    if (u===w-1 || v===h-1) delta=-26
-    else if (v===0 || u===0) delta+=10
-    else if (v===h-2 || u===w-2) delta-=6
-    return shade(base[i],delta)
-  })
+export function bricks(base,w=16,h=8,offset=w/2) {
+  if (w===16 && h===8) return courses(base)
+  if (w===8 && h===4) return courses(base,'bricks')
+  return joints(base,w,h,offset)
 }
 
-export function cracks(base,level=3) {
+export function cracks(base,level) {
+  if (level==null) return paint(base,cracksFor(base,'stone_bricks'))
   const result = base.slice()
   for (const [i,points] of [
     [[3,0],[4,1],[4,2],[5,3],[4,4],[3,5],[3,6],[2,6],[2,7],[3,8]],
@@ -287,12 +268,8 @@ export function cracks(base,level=3) {
   return result
 }
 
-export function moss(base, colors=ramp('415438 75824c b3b071')) {
-  const result=base.slice()
-  for (const [x,y,pattern] of [[14,2,'..4/354.2/.23/..1'],[6,7,'.43243/..21.2/..3'],[3,13,'..4./.4533/221/..2'],[11,12,'43/2'],[9,0,'3']]) {
-    stamp(result,colors,x,y,pattern)
-  }
-  return result
+export function moss(base,name='stone_bricks') {
+  return paint(base,mossFor(base,name))
 }
 
 export function chisel(base,kind=0) {

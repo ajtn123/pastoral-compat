@@ -1,0 +1,24 @@
+{
+  "fusion": {
+    "type": "fusion:connecting",
+    "layout": "overlay",
+    "connections": {
+      "type": "fusion:and",
+      "predicates": [
+        {
+          "type": "fusion:match_block",
+          "blocks": [
+            "minecraft:dirt",
+            "minecraft:coarse_dirt",
+            "minecraft:rooted_dirt",
+            "minecraft:farmland"
+          ]
+        },
+        {
+          "type": "fusion:is_face_visible"
+        }
+      ]
+    },
+    "render_type": "cutout"
+  }
+}

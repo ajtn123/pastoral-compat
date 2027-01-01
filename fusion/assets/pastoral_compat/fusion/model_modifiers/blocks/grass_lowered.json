@@ -1,0 +1,12 @@
+{
+  "targets": [
+    "minecraft:dirt_path",
+    "minecraft:farmland"
+  ],
+  "append_models": [
+    {
+      "model": "pastoral_compat:block/grass_lowered",
+      "show_breaking_overlay": false
+    }
+  ]
+}

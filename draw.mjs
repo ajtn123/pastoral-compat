@@ -19,6 +19,9 @@ import { specimenItems } from './src/specimen-items.mjs'
 import { deposits } from './src/mineralogy.mjs'
 import { gallery } from './src/gallery.mjs'
 import { materials } from './src/pbr.mjs'
+import { buildings } from './src/buildings.mjs'
+import { fusion } from './src/fusion.mjs'
+import { checkRepairs } from './src/repairs.mjs'
 import { checkMaterials } from './src/check-materials.mjs'
 
 const minerals=gregtech()
@@ -33,13 +36,16 @@ garden()
 wildflowers()
 specimenItems()
 const samples=deposits()
+buildings()
+fusion()
 materials()
 const logo=icon()
 preview('preview.png',logo,minerals,samples)
 
 if (checking) {
+  checkRepairs(files)
   checkMaterials(samples)
-  const disk = readdirSync('assets',{recursive:true,withFileTypes:true})
+  const disk = ['assets','fusion'].flatMap(root=>readdirSync(root,{recursive:true,withFileTypes:true}))
     .filter(f=>f.isFile()).map(f=>(f.parentPath+'/'+f.name).replaceAll('\\','/'))
   assert.deepEqual([...disk,'pack.png','preview.png'].sort(),[...files].sort())
   const {pack}=JSON.parse(readFileSync('pack.mcmeta','utf8'))
