@@ -45,7 +45,7 @@ The counts below include standalone block and item sprites. Live layers, Fusion 
 | Applied Energistics 2 | 34 | Fluix, sky stone, Certus quartz, buds and clusters |
 | ExtendedAE | 1 | Entro block |
 | Stellaris | 119 | Moon and Mars, metals, lunar plants, ice and space farms |
-| Stellaris Far Orbits | 35 | Planetary terrain, ores, Barnarda C wood, trees and lunar cheese |
+| Stellaris Far Orbits | 35 | Planetary terrain, ores, Viridia wood, trees and lunar cheese |
 | Ars Nouveau | 96 | Archwood, fruit pods, source gems, sourceberry, magebloom and sourcestone |
 | Botania Revived | 374 | Livingrock, metamorphic stone, quartz, glass, magical trees, flowers, mushrooms and grass |
 | ExtraBotany | 12 | Magical metal blocks and quartz families |

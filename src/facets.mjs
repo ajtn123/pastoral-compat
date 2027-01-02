@@ -145,7 +145,7 @@ export const facets = {
     [[1,3],[10,1],[6,9],[1,11],[13,6],[10,13]], [[7,7],[2,11],[1,2],[11,2],[8,12],[2,7]]
   ],
 
-  // These three meet in the Nether, on Pluto and in the Ancient World.
+  // These three meet in the Nether, on Pluto and in the Pelara Mirror.
   // Split Certus prisms, upright needles and long quartzite seams.
   'materials/certus_quartz': [
     ['certus_quartz','pluto_stone','c2d6ff','86bacf','f8ffff','4e72b5'],

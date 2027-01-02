@@ -1,7 +1,7 @@
 {
   "woodwork": [
     ["archwood","ars_nouveau:block/archwood_planks"],
-    ["barnarda_c","stellaris_far_orbits:block/barnarda_c_planks"],
+    ["viridia","stellaris_far_orbits:block/viridia_planks"],
     ["botania_bifrost","botania:block/botania_extras/bifrost_planks"],
     ["black_iridescent","botania:block/botania_extras/black_iridescent_planks"],
     ["blue_iridescent","botania:block/botania_extras/blue_iridescent_planks"],
@@ -56,7 +56,7 @@
     ["lime_iridescent_mosaic","botania:block/botania_extras/lime_iridescent_planks"],
     ["livingwood_mosaic","botania:block/livingwood_planks"],
     ["lunar_mosaic","stellaris:block/lunar_forest/lunar_planks"],
-    ["barnarda_c_mosaic","stellaris_far_orbits:block/barnarda_c_planks"],
+    ["viridia_mosaic","stellaris_far_orbits:block/viridia_planks"],
     ["magenta_iridescent_mosaic","botania:block/botania_extras/magenta_iridescent_planks"],
     ["mangrove_mosaic","minecraft:block/mangrove_planks"],
     ["mutated_mosaic","botania:block/botania_extras/mutated_planks"],
@@ -399,7 +399,7 @@
   ],
   "stripped_log": [
     ["stripped_bifrost_log","botania:block/botania_extras/bifrost_log_side"],
-    ["stripped_barnarda_c_log","stellaris_far_orbits:block/barnarda_c_log"],
+    ["stripped_viridia_log","stellaris_far_orbits:block/viridia_log"],
     ["stripped_black_iridescent_log","botania:block/botania_extras/black_iridescent_log_side"],
     ["stripped_blue_iridescent_log","botania:block/botania_extras/blue_iridescent_log_side"],
     ["stripped_brown_iridescent_log","botania:block/botania_extras/brown_iridescent_log_side"],

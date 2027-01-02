@@ -61,7 +61,7 @@ export function preview(file,logo,minerals,samples) {
       'lunar_forest/lunar_log','flowers/dustbloom','mars_stone','mars_stone_iron_ore',
       'mars/mars_red_canyon_stone_side','mars/mars_red_stone_tharsite_ore'].map(s=>'stellaris/'+s)],
     ['FAR ORBITS','AND CORE',['saturn_ring_stone','glacio_copper_ore','enceladus_stone','mercury_iron_ore',
-      'venus_gold_ore','io_stone','pluto_stone','barnarda_c_leaves'].map(s=>'stellaris_far_orbits/'+s)
+      'venus_gold_ore','io_stone','pluto_stone','viridia_leaves'].map(s=>'stellaris_far_orbits/'+s)
       .concat(['gtoceum_core/ender_obsidian','gtoceum_core/star_stone'])],
     ['ARCHWOOD','ARS NOUVEAU',['sourcestone','gilded_sourcestone_mosaic','purple_archwood_log','purple_archwood_leaves',
       'red_archwood_log','red_archwood_leaves','green_archwood_sapling','blue_archwood_log','manabloom/stage4',
