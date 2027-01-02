@@ -86,8 +86,7 @@ function ground(kind) {
 // Draw a lead frame in each metal's own pigment. Keep the opaque glint
 // in the outer corner, the empty centre and the return at an inside elbow.
 const casings={
-  'accelerator/accelerator_observation':'589198',chaos_shielding:'894969',
-  electromagnetic_shielding:'4e6f89',electron_permeable_neutronium_coated:'776ba6',
+  'accelerator/accelerator_observation':'589198',electron_permeable_neutronium_coated:'776ba6',
   fermi_energy_gap_transition:'6b85bb',infinity:'b7b4b0',non_photonic_matter_exclusion:'505a68',
   omni_purpose_infinity_fused:'9f90c5',optical_dynamic_coating_instrument_protective_shield:'6eada3',
   plasma_field:'b77866',quantum:'5796c2',rhenium_reinforced_energy:'ab8e6a',

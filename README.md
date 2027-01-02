@@ -2,7 +2,7 @@
 
 Architecture, terrain and mineral specimens for **Minecraft Java 26.1.2**.
 This companion matches [Pastoral Beta 1.6.5](https://modrinth.com/resourcepack/pastoral/version/9MqUkMLk).
-It includes 2,034 standalone block sprites, 586 live masonry finishes and 114 item icons across 14 mods.
+It includes 2,032 standalone block sprites, 586 live masonry finishes and 114 item icons across 14 mods.
 
 ![Pastoral Compat masonry, joinery, glass, ores, plants and crops](preview.png)
 
@@ -20,13 +20,13 @@ The [drawing list](src/buildings.json) records the material behind each of 405 d
 
 For live brick finishes, the companion ships only [strokes](assets/gtoceum_core/masonry/) and matching material maps. On atlas reload Core reads the active parent face, applies polish where appropriate, then adds cracks, growth or carving. The same strokes cover every frame. An explicit replacement colour sprite wins over the strokes. Side and end faces can have different parents.
 
-The [Fusion generator](src/fusion.mjs) converts 35 compact glass and pane rules into 18 glass sheets. It also draws 36 modded window sheets and applies pane culling to 61 pane types. Four GregTech glasses have both a standalone sprite with a 2×2 companion and a 5×1 Fusion strip. The conditional folder contains matching colour, normal and specular strips so Iris can read the layout directly from the colour resource.
+The [Fusion generator](src/fusion.mjs) converts 35 compact glass and pane rules into 18 glass sheets. It also draws 34 modded window sheets and applies pane culling to 59 pane types. Four GregTech glasses have both a standalone sprite with a 2×2 companion and a 5×1 Fusion strip. The conditional folder contains matching colour, normal and specular strips so Iris can read the layout directly from the colour resource.
 
 Two 17-tile landscape overlays keep the base models and their random variants. Grass follows the biome on exposed, unsnowed tops. Dirt contacts can extend around the sides. Paths and farmland have a separate height. The rules also cover 210 [modded stone, cobble and brick blocks](src/targets.json). Machined surfaces and partial shapes keep their clean edges.
 
 ## Materials and lighting
 
-The archive contains **3,315 LabPBR pairs**. There are 639 for Pastoral's base tiles, 2,620 for companion block surfaces and 56 in the Fusion overlay. With Fusion, 54 connection sheets replace individual glass maps and two add landscape edges. This leaves 3,261 active pairs.
+The archive contains **3,311 LabPBR pairs**. There are 639 for Pastoral's base tiles, 2,618 for companion block surfaces and 54 in the Fusion overlay. With Fusion, 52 connection sheets replace individual glass maps and two add landscape edges. This leaves 3,259 active pairs.
 
 In Photon 1.4, open **Shader Pack Settings → Materials**. Enable **Normal Mapping** and **Specular Mapping**. Keep **Texture Format** on **LabPBR** and **Parallax Occlusion Mapping** off. Height stays flat so a deposit stays registered with its host rock.
 
@@ -38,7 +38,7 @@ The counts below include standalone block and item sprites. Live layers, Fusion 
 
 | Mod | Sprites | Included |
 | --- | ---: | --- |
-| GTOCEuM Core | 600 | Carved, polished, cut and smooth surfaces, bricks, joinery, pillars, glass, star stone and planetary aliases |
+| GTOCEuM Core | 598 | Carved, polished, cut and smooth surfaces, bricks, joinery, pillars, glass, star stone and planetary aliases |
 | GregTech Modern | 278 | Tinted ores and storage blocks, stonework, concrete, industrial glass, asphalt, sheet metal and rubber trees |
 | GregTech Mineralogy | 400 | 368 ore layers, fourteen raw pieces, twelve gems and six premium cuts |
 | GregTech Chemistry | 13 | Borosilicate and laboratory windows |
